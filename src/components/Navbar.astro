@@ -25,7 +25,7 @@ const isActive = (path: string) => {
     <nav class="fixed top-0 left-0 w-full bg-brutal-yellow brutal-border z-50 px-4 py-3 md:px-8 translate-y-[-100%]"
         id="navbar" aria-label="Primary Navigation">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="/" class="font-mono font-bold text-lg md:text-xl tracking-tighter magnetic-btn" data-magnetic aria-label="Home">
+            <a href="/" class="font-mono font-bold text-lg md:text-xl tracking-tighter magnetic-btn py-2 pr-2" data-magnetic aria-label="Home">
                 SZ://DEV
             </a>
             <div class="!hidden md:!flex gap-3">
@@ -80,24 +80,29 @@ const isActive = (path: string) => {
     </nav>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="fixed inset-0 bg-brutal-yellow z-[60] hidden flex-col justify-center items-center gap-6">
-        {isHomepage ? (
-            <>
-                <a href="#about" class="text-4xl font-bold font-mono mobile-link hover:text-white transition-colors">ABOUT</a>
-                <a href="#experience" class="text-4xl font-bold font-mono mobile-link hover:text-white transition-colors">WORK</a>
-                <a href="#skills" class="text-4xl font-bold font-mono mobile-link hover:text-white transition-colors">SKILLS</a>
-                <a href="#projects" class="text-4xl font-bold font-mono mobile-link hover:text-white transition-colors">PROJECTS</a>
-                <a href="/resume" class="text-4xl font-bold font-mono mobile-link hover:text-white transition-colors">RESUME</a>
-                <a href="/contact" class="text-4xl font-bold font-mono mobile-link hover:text-white transition-colors">CONTACT</a>
-            </>
-        ) : (
-            <>
-                <a href="/" class="text-4xl font-bold font-mono mobile-link hover:text-white transition-colors">HOME</a>
-                <a href="/resume" class={`text-4xl font-bold font-mono mobile-link transition-colors ${isActive('/resume') ? 'text-brutal-purple' : 'hover:text-white'}`}>RESUME</a>
-                <a href="/contact" class={`text-4xl font-bold font-mono mobile-link transition-colors ${isActive('/contact') ? 'text-brutal-black' : 'hover:text-white'}`}>CONTACT</a>
-            </>
-        )}
-        <button id="mobile-terminal-btn" class="text-4xl font-bold font-mono hover:text-white transition-colors nav-terminal-btn mobile-link">_TERMINAL</button>
-        <button id="close-menu"
-            class="absolute top-6 right-6 text-2xl font-mono brutal-border bg-white px-4 py-2" aria-label="Close navigation menu">CLOSE</button>
+    <div id="mobile-menu" class="fixed inset-0 bg-brutal-yellow z-[60] hidden flex-col overflow-y-auto">
+        <div class="w-full flex items-center justify-between px-4 py-3 border-b-[3px] border-black flex-shrink-0">
+            <span class="font-mono font-bold text-lg tracking-tighter">SZ://DEV</span>
+            <button id="close-menu"
+                class="text-base sm:text-xl font-mono font-bold brutal-border bg-white px-4 py-2 min-h-[44px] min-w-[44px] brutal-shadow-sm" aria-label="Close navigation menu">CLOSE ✕</button>
+        </div>
+        <div class="flex-1 flex flex-col justify-center items-center gap-4 sm:gap-6 px-6 py-8">
+            {isHomepage ? (
+                <>
+                    <a href="#about" class="text-3xl sm:text-4xl font-bold font-mono mobile-link hover:text-white transition-colors py-1">ABOUT</a>
+                    <a href="#experience" class="text-3xl sm:text-4xl font-bold font-mono mobile-link hover:text-white transition-colors py-1">WORK</a>
+                    <a href="#skills" class="text-3xl sm:text-4xl font-bold font-mono mobile-link hover:text-white transition-colors py-1">SKILLS</a>
+                    <a href="#projects" class="text-3xl sm:text-4xl font-bold font-mono mobile-link hover:text-white transition-colors py-1">PROJECTS</a>
+                    <a href="/resume" class="text-3xl sm:text-4xl font-bold font-mono mobile-link hover:text-white transition-colors py-1">RESUME</a>
+                    <a href="/contact" class="text-3xl sm:text-4xl font-bold font-mono mobile-link hover:text-white transition-colors py-1">CONTACT</a>
+                </>
+            ) : (
+                <>
+                    <a href="/" class="text-3xl sm:text-4xl font-bold font-mono mobile-link hover:text-white transition-colors py-1">HOME</a>
+                    <a href="/resume" class={`text-3xl sm:text-4xl font-bold font-mono mobile-link transition-colors py-1 ${isActive('/resume') ? 'text-brutal-purple' : 'hover:text-white'}`}>RESUME</a>
+                    <a href="/contact" class={`text-3xl sm:text-4xl font-bold font-mono mobile-link transition-colors py-1 ${isActive('/contact') ? 'text-brutal-black' : 'hover:text-white'}`}>CONTACT</a>
+                </>
+            )}
+            <button id="mobile-terminal-btn" class="mt-2 brutal-border bg-brutal-black text-white px-6 py-3 brutal-shadow-sm text-xl sm:text-2xl font-bold font-mono hover:bg-white hover:text-black transition-colors nav-terminal-btn mobile-link min-h-[44px]">_TERMINAL</button>
+        </div>
     </div>

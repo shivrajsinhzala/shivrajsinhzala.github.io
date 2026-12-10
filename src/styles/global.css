@@ -108,6 +108,15 @@ h1, h2, h3 {
     font-family: var(--font-display) !important;
 }
 
+        html {
+            scroll-padding-top: 88px;
+        }
+
+        section[id],
+        #projects {
+            scroll-margin-top: 88px;
+        }
+
         html.lenis,
         html.lenis body {
             height: auto;
@@ -635,7 +644,7 @@ h1, h2, h3 {
             .horizontal-wrapper {
                 height: auto;
                 overflow: hidden;
-                padding-right: 15px;
+                padding-right: 0;
             }
 
             .horizontal-container {
@@ -648,19 +657,20 @@ h1, h2, h3 {
             .horizontal-track {
                 display: flex;
                 flex-direction: column;
-                gap: 2.5rem;
+                gap: 2rem;
                 padding: 0 1rem;
             }
 
             .project-card {
                 width: 100%;
                 height: auto;
-                min-height: 350px;
+                min-height: 0;
                 position: relative;
             }
 
             .project-image-wrap {
-                height: 220px;
+                height: auto;
+                aspect-ratio: 16 / 10;
             }
         }
 
