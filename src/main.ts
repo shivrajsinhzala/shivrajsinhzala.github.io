@@ -612,12 +612,11 @@ const sectionIds = ['about', 'process', 'craft', 'work', 'play'];
 function onScrollUpdate(): void {
   updateHeroParallax();
 
-  // Bio lines light up reliably as each line enters the viewport
+  // Bio lines light up on scroll down and reverse cleanly when scrolling back up
   bioLines.forEach((line) => {
     const r = line.getBoundingClientRect();
-    if (r.top < window.innerHeight * 0.78) {
-      line.classList.add('is-lit');
-    }
+    const active = r.top < window.innerHeight * 0.78 && r.bottom > window.innerHeight * 0.06;
+    line.classList.toggle('is-lit', active);
   });
 
   // Process background tint + 5-step scrub (sticky scroll on desktop >= 1024px; interactive tabs on mobile)
@@ -820,35 +819,35 @@ holdBtn.addEventListener('pointerdown', () => {
 holdBtn.addEventListener('pointerup', resetHold);
 holdBtn.addEventListener('pointerleave', resetHold);
 
-// ===== SCROLL-TRIGGERED POP REVEALS =====
+// ===== SCROLL-TRIGGERED BI-DIRECTIONAL POP REVEALS =====
 const revealObserver =
   'IntersectionObserver' in window
     ? new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in');
-              revealObserver?.unobserve(entry.target);
-            }
+            entry.target.classList.toggle('is-in', entry.isIntersecting);
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+        { threshold: 0.02, rootMargin: '0px 0px -28px 0px' }
       )
     : null;
 
 function initScrollReveals(): void {
   const targets = document.querySelectorAll<HTMLElement>(
-    '#craft .grid > div, .tactile-card, #work-grid .work-card, #proof .deco-pop-btn, #proof article, .tz-card, #knoll-stage, .mascot-drawer'
+    'section h2, #craft .grid > div, .tactile-card, #work-grid .work-card, #proof .deco-pop-btn, #proof article, .tz-card, #knoll-stage, .mascot-drawer'
   );
   targets.forEach((el, idx) => {
     if (el.dataset.revealReady) return;
     el.dataset.revealReady = '1';
     el.classList.add('scroll-pop');
-    el.style.setProperty('--pop-delay', `${(idx % 4) * 70}ms`);
+    el.style.setProperty('--pop-delay', `${(idx % 4) * 60}ms`);
     const rect = el.getBoundingClientRect();
-    if (!revealObserver || rect.top < window.innerHeight * 0.94) {
+    if (!revealObserver) {
       el.classList.add('is-in');
     } else {
+      if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+        el.classList.add('is-in');
+      }
       revealObserver.observe(el);
     }
   });
