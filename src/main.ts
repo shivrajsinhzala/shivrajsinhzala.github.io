@@ -1046,17 +1046,19 @@ function layoutControlledMess(): void {
   if (w <= 0) return;
 
   const isNarrow = w < 460;
-  const cols = w < 330 ? 2 : isNarrow ? 3 : w < 768 ? 4 : 5;
+  const cols = w < 330 ? 2 : isNarrow ? 3 : w < 880 ? 4 : 6;
   const rows = Math.ceil(mixedKnollItems.length / cols);
   const padX = isNarrow ? 10 : 26;
   const padY = isNarrow ? 18 : 28;
   const cellW = (w - padX * 2) / cols;
-  const cellH = isNarrow ? 124 : w < 768 ? 138 : 154;
+  const cellH = isNarrow ? 124 : w < 880 ? 138 : 150;
   knollStage.style.minHeight = `${Math.max(420, rows * cellH + padY * 2)}px`;
 
   mixedKnollItems.forEach((item, i) => {
     const col = i % cols;
     const row = Math.floor(i / cols);
+    const itemsInRow = row === rows - 1 ? mixedKnollItems.length - row * cols : cols;
+    const rowShiftX = ((cols - itemsInRow) * cellW) / 2;
     const itemW = item.offsetWidth || 84;
     const itemH = item.offsetHeight || 84;
 
@@ -1067,7 +1069,7 @@ function layoutControlledMess(): void {
     const freeY = Math.max(0, cellH - visualH - 18);
     const [ox, oy, rot] = MESS_PATTERN[i % MESS_PATTERN.length];
 
-    const centerX = padX + col * cellW + (cellW - itemW) / 2;
+    const centerX = padX + rowShiftX + col * cellW + (cellW - itemW) / 2;
     const centerY = padY + row * cellH + (cellH - itemH) / 2;
     const x = Math.max(6, Math.min(w - itemW - 6, centerX + ox * freeX));
     const y = Math.max(6, centerY + oy * freeY);

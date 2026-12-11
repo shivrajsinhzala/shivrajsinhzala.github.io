@@ -37,7 +37,6 @@
     <meta name="twitter:title" content="SZ://TERMINAL — Shivrajsinh Zala">
     <meta name="twitter:description" content="Interactive terminal interface for Shivrajsinh Zala's portfolio. Discover projects, skills, and experience via CLI.">
     <meta name="twitter:image" content="https://shivrajsinh.in/assets/images/og-image.png">
-    <script src="/assets/vendor/gsap.min.js" defer></script>
 
     <style>
         * {
@@ -124,10 +123,16 @@
             background: var(--term-green);
             transform: scaleX(0);
             transform-origin: left;
+            transition: transform 0.45s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .page-transition.is-covered .bar {
+            transform: scaleX(1);
         }
 
         .page-transition.exit .bar {
             transform-origin: right;
+            transform: scaleX(1);
         }
 
         /* ===== TERMINAL WINDOW ===== */
@@ -138,6 +143,11 @@
             display: flex;
             flex-direction: column;
             opacity: 0;
+            transition: opacity 0.45s ease-out;
+        }
+
+        .terminal-wrapper.is-ready {
+            opacity: 1;
         }
 
         .terminal-window {
@@ -254,6 +264,21 @@
             z-index: 99998;
             opacity: 0;
             pointer-events: none;
+            transition: opacity 0.35s ease-out;
+        }
+
+        #matrix-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            opacity: 0.5;
+            background: transparent;
+        }
+
+        #matrix-canvas.hidden {
+            display: none;
         }
 
         /* ===== TERMINAL BODY ===== */
@@ -371,6 +396,10 @@
             letter-spacing: 1px;
             transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
             opacity: 0;
+        }
+
+        .back-btn.is-ready {
+            opacity: 1;
         }
 
         .back-btn:hover {
@@ -496,10 +525,14 @@
         function flashTheme(theme) {
             const flash = document.getElementById('theme-flash');
             const toast = document.getElementById('theme-toast');
-            if (flash && typeof gsap !== 'undefined') {
+            if (flash) {
+                flash.style.transition = 'none';
                 flash.style.background = theme.green;
-                gsap.killTweensOf(flash);
-                gsap.fromTo(flash, { opacity: 0.35 }, { opacity: 0, duration: 0.35, ease: 'power2.out' });
+                flash.style.opacity = '0.32';
+                requestAnimationFrame(() => {
+                    flash.style.transition = 'opacity 0.35s ease-out';
+                    flash.style.opacity = '0';
+                });
             }
             if (toast) {
                 toast.textContent = `THEME: ${theme.label}`;
@@ -1106,14 +1139,14 @@
         // ═══ PAGE TRANSITIONS ═══
         function navigateBack() {
             const bars = transition.querySelectorAll('.bar');
-            transition.classList.add('exit');
-            gsap.to(bars, {
-                scaleX: 1, duration: 0.5, stagger: 0.05, ease: 'power4.inOut',
-                onComplete: () => {
-                    sessionStorage.setItem('page-transition', 'entering');
-                    window.location.href = '/';
-                }
+            bars.forEach((b, i) => {
+                b.style.transitionDelay = `${i * 35}ms`;
             });
+            transition.classList.add('exit');
+            setTimeout(() => {
+                sessionStorage.setItem('page-transition', 'entering');
+                window.location.href = '/';
+            }, 460);
         }
 
         function playEntranceAnimation() {
@@ -1121,18 +1154,25 @@
             const from = sessionStorage.getItem('page-transition');
             if (from === 'entering') {
                 sessionStorage.removeItem('page-transition');
-                gsap.set(bars, { scaleX: 1 });
-                gsap.set(wrapper, { opacity: 1 });
-                gsap.to(bars, {
-                    scaleX: 0, duration: 0.5, stagger: 0.05, ease: 'power4.inOut', delay: 0.2,
-                    onComplete: () => {
-                        gsap.to(backBtn, { opacity: 1, duration: 0.5, delay: 0.3 });
+                bars.forEach((b, i) => {
+                    b.style.transition = 'none';
+                    b.style.transform = 'scaleX(1)';
+                    b.style.transitionDelay = `${i * 35}ms`;
+                });
+                wrapper.classList.add('is-ready');
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        bars.forEach((b) => {
+                            b.style.transition = '';
+                            b.style.transform = 'scaleX(0)';
+                        });
+                        setTimeout(() => backBtn.classList.add('is-ready'), 300);
                         typeBootSequence();
-                    }
+                    });
                 });
             } else {
-                gsap.to(wrapper, { opacity: 1, duration: 0.8, ease: 'power2.out', delay: 0.1 });
-                gsap.to(backBtn, { opacity: 1, duration: 0.5, delay: 0.8 });
+                requestAnimationFrame(() => wrapper.classList.add('is-ready'));
+                setTimeout(() => backBtn.classList.add('is-ready'), 350);
                 typeBootSequence();
             }
         }
