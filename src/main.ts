@@ -1,0 +1,985 @@
+import Lenis from 'lenis';
+import { PROJECTS } from './data/portfolio';
+import { TOOLS } from './data/tools';
+import { isSoundMuted, playClick, playDrop, playKeycap, playPickup, playPop, playSuccess, toggleSoundMute } from './sound';
+
+// ===== SMOOTH SCROLL =====
+const lenis = new Lenis({
+  duration: 1.0,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  touchMultiplier: 1.4,
+});
+
+function raf(time: number): void {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// ===== FLOATING NAV & SLIDING HIGHLIGHT =====
+const navCenter = document.getElementById('nav-center');
+const navHl = document.getElementById('nav-hl');
+const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-link'));
+const copyBtn = document.getElementById('copy-email-btn')!;
+const copyDesk = document.getElementById('copy-label-desk')!;
+const copyMob = document.getElementById('copy-label-mob')!;
+const soundBtn = document.getElementById('sound-toggle-btn');
+const soundIcon = document.getElementById('sound-toggle-icon');
+
+const ICON_SOUND_ON = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+const ICON_SOUND_OFF = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`;
+
+function syncSoundUi(): void {
+  if (!soundIcon || !soundBtn) return;
+  const m = isSoundMuted();
+  soundIcon.innerHTML = m ? ICON_SOUND_OFF : ICON_SOUND_ON;
+  soundBtn.style.backgroundColor = m ? '#f2f2f0' : '#ffe900';
+  soundBtn.title = m ? 'Unmute sound effects' : 'Mute sound effects';
+}
+syncSoundUi();
+soundBtn?.addEventListener('click', () => {
+  toggleSoundMute();
+  syncSoundUi();
+});
+
+function moveNavHighlight(activeLink: HTMLAnchorElement): void {
+  if (!navCenter || !navHl) return;
+  navHl.style.left = `${activeLink.offsetLeft}px`;
+  navHl.style.width = `${activeLink.offsetWidth}px`;
+  navLinks.forEach((l) => l.classList.toggle('is-active', l === activeLink));
+}
+
+if (navLinks[0]) {
+  setTimeout(() => moveNavHighlight(navLinks[0]), 80);
+}
+window.addEventListener('resize', () => {
+  const active = navLinks.find((l) => l.classList.contains('is-active')) || navLinks[0];
+  if (active) moveNavHighlight(active);
+});
+
+navLinks.forEach((link) => {
+  link.addEventListener('click', (e) => {
+    playClick();
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      const target = document.querySelector(href);
+      if (target) lenis.scrollTo(target as HTMLElement, { offset: -20, duration: 1.0 });
+      moveNavHighlight(link);
+    }
+  });
+});
+
+copyBtn.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText('hello@shivrajsinh.in');
+  } catch {
+    // ignore
+  }
+  copyBtn.classList.add('is-ok');
+  playSuccess();
+  copyDesk.textContent = 'Copied ✓';
+  copyMob.textContent = 'Copied ✓';
+  setTimeout(() => {
+    copyBtn.classList.remove('is-ok');
+    copyDesk.textContent = 'Copy';
+    copyMob.textContent = 'Copy email';
+  }, 2000);
+});
+
+// ===== MOBILE MENU DRAWER (< 860px) =====
+const mobMenuBtn = document.getElementById('mobile-menu-btn');
+const mobMenuDrawer = document.getElementById('mobile-menu-drawer');
+if (mobMenuBtn && mobMenuDrawer) {
+  const setMobOpen = (open: boolean) => {
+    mobMenuDrawer.classList.toggle('is-open', open);
+    mobMenuBtn.setAttribute('aria-expanded', String(open));
+    const icon = document.getElementById('mobile-menu-icon');
+    if (icon) {
+      icon.innerHTML = open
+        ? `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+        : `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>`;
+    }
+  };
+  mobMenuBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    playClick();
+    setMobOpen(!mobMenuDrawer.classList.contains('is-open'));
+  });
+  mobMenuDrawer.querySelectorAll('a').forEach((a) => {
+    a.addEventListener('click', () => {
+      playClick();
+      setMobOpen(false);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    if (mobMenuDrawer.classList.contains('is-open') && !mobMenuDrawer.contains(e.target as Node) && !mobMenuBtn.contains(e.target as Node)) {
+      setMobOpen(false);
+    }
+  });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setMobOpen(false);
+  });
+}
+
+// ===== HERO AMBIENT FLOATING WORDS (NON-CODER FRIENDLY) =====
+const glyphCloud = document.getElementById('glyph-cloud');
+const WORDS = [
+  '50+ Websites',
+  'Fast on Mobile',
+  'Google Ready',
+  'Custom Design',
+  'Easy to Update',
+  'WordPress',
+  'Online Stores',
+  'Smooth Motion',
+  'Rajkot, India',
+  'Rising Star 2025',
+  'Squarespace',
+  'Shopify',
+];
+if (glyphCloud) {
+  WORDS.forEach((tok, i) => {
+    const el = document.createElement('span');
+    el.className = 'glyph-tok';
+    el.textContent = tok;
+    const angle = (i / WORDS.length) * Math.PI * 2;
+    const rx = 31 + (i % 3) * 10;
+    const ry = 25 + ((i + 1) % 3) * 10;
+    el.style.left = `${50 + Math.cos(angle) * rx}%`;
+    el.style.top = `${52 + Math.sin(angle) * ry}%`;
+    el.style.animationDelay = `${i * -0.9}s`;
+    glyphCloud.appendChild(el);
+  });
+}
+
+// ===== HERO INTERACTIONS: 3D KEYCAP + WAVING HAND + 3D TILT =====
+const keycapBtn = document.getElementById('keycap-hit');
+const heroStage = document.getElementById('hero-stage');
+const portraitCard = document.getElementById('portrait-card');
+const heroChai = document.getElementById('hero-chai');
+
+keycapBtn?.addEventListener('click', () => {
+  playKeycap();
+  keycapBtn.classList.add('is-pressed');
+  setTimeout(() => keycapBtn.classList.remove('is-pressed'), 260);
+  if (heroStage) {
+    const sparks = ['50+ Sites', 'Fast!', '☕ Coffee', '★ 2025'];
+    sparks.forEach((txt, i) => {
+      const s = document.createElement('span');
+      s.textContent = txt;
+      s.className =
+        'font-mono-code text-xs font-bold px-2.5 py-0.5 rounded-full border-2 border-[#141414] bg-[#ffe900] text-[#141414] absolute pointer-events-none z-30';
+      s.style.left = '12px';
+      s.style.top = '-8px';
+      s.style.transition = 'transform 0.7s cubic-bezier(.2,.8,.2,1), opacity 0.7s ease';
+      heroStage.appendChild(s);
+      requestAnimationFrame(() => {
+        const dx = (i - 1.5) * 48;
+        const dy = -52 - Math.random() * 34;
+        s.style.transform = `translate(${dx}px, ${dy}px) rotate(${(i - 1.5) * 12}deg)`;
+        s.style.opacity = '0';
+      });
+      setTimeout(() => s.remove(), 750);
+    });
+  }
+});
+
+const waveBubble = document.getElementById('wave-bubble');
+const waveText = document.getElementById('wave-text');
+const GREETINGS = ["Hi, I'm Shivraj", 'From Rajkot 🇮🇳', '50+ sites built', 'Coffee & Chai ☕'];
+let greetIdx = 0;
+waveBubble?.addEventListener('click', () => {
+  playPop();
+  greetIdx = (greetIdx + 1) % GREETINGS.length;
+  if (waveText) waveText.textContent = GREETINGS[greetIdx];
+});
+
+// ===== FLOATING POP BUBBLE HELPER (FOR ALL CLICKABLE DECORATIONS!) =====
+function spawnPopBubble(anchor: HTMLElement, text: string, bg = '#ffe900', fg = '#141414'): void {
+  playPop();
+  const rect = anchor.getBoundingClientRect();
+  const b = document.createElement('div');
+  b.textContent = text;
+  b.style.position = 'fixed';
+  b.style.left = `${Math.max(16, Math.min(window.innerWidth - 220, rect.left + rect.width / 2))}px`;
+  b.style.top = `${Math.max(60, rect.top - 10)}px`;
+  b.style.transform = 'translate(-50%, 0) scale(0.85)';
+  b.style.background = bg;
+  b.style.color = fg;
+  b.style.border = '2px solid #141414';
+  b.style.boxShadow = '0 4px 0 #141414';
+  b.style.borderRadius = '999px';
+  b.style.padding = '5px 12px';
+  b.style.fontFamily = 'var(--mono)';
+  b.style.fontSize = '11px';
+  b.style.fontWeight = '700';
+  b.style.whiteSpace = 'nowrap';
+  b.style.zIndex = '9999';
+  b.style.pointerEvents = 'none';
+  b.style.transition = 'transform 0.55s cubic-bezier(.3,1.5,.5,1), opacity 0.45s ease';
+  document.body.appendChild(b);
+
+  requestAnimationFrame(() => {
+    b.style.transform = 'translate(-50%, -28px) scale(1)';
+  });
+  setTimeout(() => {
+    b.style.opacity = '0';
+    b.style.transform = 'translate(-50%, -44px) scale(0.95)';
+  }, 1500);
+  setTimeout(() => b.remove(), 2000);
+}
+
+// Clickable Hero Coffee & Chai Cup
+let chaiCount = 0;
+heroChai?.addEventListener('click', () => {
+  chaiCount++;
+  heroChai.style.transform = 'translateY(-14px) rotate(-14deg) scale(1.16)';
+  setTimeout(() => {
+    heroChai.style.transform = '';
+  }, 320);
+  const drink = chaiCount % 2 === 1 ? 'Espresso Coffee' : 'Masala Chai';
+  spawnPopBubble(heroChai, `☕ +${chaiCount} ${drink}!`, '#ffe900', '#141414');
+});
+
+// Clickable Hero Portrait Card
+const PORTRAIT_BADGES = ['Available for Projects!', 'Rising Star 2025 ★', '50+ Websites Built', 'Rajkot, India 🇮🇳'];
+let badgeIdx = 0;
+const portraitCornerBadge = document.getElementById('portrait-corner-badge');
+portraitCard?.addEventListener('click', () => {
+  playClick();
+  if (portraitCornerBadge) {
+    portraitCornerBadge.classList.remove('hidden');
+    portraitCornerBadge.textContent = PORTRAIT_BADGES[badgeIdx % PORTRAIT_BADGES.length];
+    badgeIdx++;
+  }
+  portraitCard.style.transform = 'scale(0.97) rotate(-2deg)';
+  setTimeout(() => {
+    portraitCard.style.transform = '';
+  }, 260);
+});
+
+// Clickable Bio Inline Pills
+document.querySelectorAll<HTMLElement>('.bio-pill').forEach((pill) => {
+  pill.style.cursor = 'pointer';
+  pill.addEventListener('click', (e) => {
+    if (pill.tagName.toLowerCase() === 'a') return;
+    e.preventDefault();
+    const label = pill.textContent?.trim() || '';
+    const map: Record<string, string> = {
+      Rajkot: '📍 22.3039° N, 70.8022° E',
+      listen: '👂 Your goals come first!',
+      design: '🎨 Clean, zero-template UI!',
+      launch: '🚀 Live & fast worldwide!',
+      '50+ live websites': '🎉 50+ happy launches!',
+    };
+    spawnPopBubble(pill, map[label] || `✦ ${label}!`, '#ffe900', '#141414');
+  });
+});
+
+// Clickable Marquee Pills
+document.querySelectorAll<HTMLElement>('.marquee-track .sticker-pill').forEach((pill) => {
+  pill.style.cursor = 'pointer';
+  pill.addEventListener('click', () => {
+    spawnPopBubble(pill, `✓ Ask me about ${pill.textContent?.trim()}!`, '#141414', '#ffe900');
+  });
+});
+
+// Clickable Peeking Cyan Mascot
+const mascotHit = document.getElementById('mascot-hit');
+const MASCOT_LINES = ['Beep boop! Try the terminal 🤖', 'Built with ☕ & love!', '50+ sites & counting! 🚀', 'Psst… type "secrets" inside!'];
+let mascotIdx = 0;
+mascotHit?.addEventListener('click', () => {
+  mascotHit.style.transform = 'translateY(-18px) rotate(8deg) scale(1.12)';
+  setTimeout(() => {
+    mascotHit.style.transform = '';
+  }, 340);
+  spawnPopBubble(mascotHit, MASCOT_LINES[mascotIdx % MASCOT_LINES.length], '#00f5ff', '#141414');
+  mascotIdx++;
+});
+
+// Clickable Footer Keycap -> Wave across "Shivrajsinh" letters!
+document.getElementById('footer-keycap-btn')?.addEventListener('click', (e) => {
+  playKeycap();
+  const chars = document.querySelectorAll<HTMLElement>('.mega-char');
+  chars.forEach((ch, idx) => {
+    setTimeout(() => {
+      ch.style.transform = 'translateY(-22px) rotate(-8deg)';
+      ch.style.color = '#ffe900';
+      setTimeout(() => {
+        ch.style.transform = '';
+        ch.style.color = '';
+      }, 360);
+    }, idx * 55);
+  });
+  spawnPopBubble(e.currentTarget as HTMLElement, '✨ Wave!', '#ffe900', '#141414');
+});
+
+// Clickable decorative 3D accents (Chess Knight, Sunglasses, etc.)
+document.querySelectorAll<HTMLElement>('.deco-pop-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    btn.style.transform = 'scale(1.18) rotate(-10deg)';
+    setTimeout(() => {
+      btn.style.transform = '';
+    }, 280);
+    spawnPopBubble(btn, btn.dataset.decoPop || '✨', '#ffe900', '#141414');
+  });
+});
+
+// Clickable Timezone Cards (toggle 12h/24h + greeting!)
+let use12Hour = false;
+document.querySelectorAll<HTMLElement>('.tz-card').forEach((card) => {
+  card.addEventListener('click', () => {
+    use12Hour = !use12Hour;
+    updateClocks();
+    spawnPopBubble(card, card.dataset.cityGreet || 'Hello!', '#ffe900', '#141414');
+  });
+});
+
+const heroFlankItems = Array.from(document.querySelectorAll<HTMLElement>('.hero-flank-item'));
+if (window.matchMedia('(pointer: fine)').matches && portraitCard) {
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      const nx = e.clientX / window.innerWidth - 0.5;
+      const ny = e.clientY / window.innerHeight - 0.5;
+      portraitCard.style.transform = `rotateY(${nx * 9}deg) rotateX(${-ny * 7}deg)`;
+      if (heroChai) {
+        heroChai.style.transform = `translate(${-nx * 14}px, ${-ny * 10}px) rotate(${nx * 8}deg)`;
+      }
+      heroFlankItems.forEach((el) => {
+        const depth = Number(el.dataset.parallax || '12');
+        el.style.translate = `${Math.round(nx * depth)}px ${Math.round(ny * depth * 0.8)}px`;
+      });
+    },
+    { passive: true }
+  );
+}
+
+// ===== LAZY-LOAD 3D MODEL-VIEWER ONLY WHEN SCROLLED NEAR (FAST INITIAL LOAD!) =====
+const trophySlot = document.getElementById('trophy-slot');
+let modelViewerLoaded = false;
+if (trophySlot) {
+  const mvObserver = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((e) => e.isIntersecting) && !modelViewerLoaded) {
+        modelViewerLoaded = true;
+        mvObserver.disconnect();
+        (window as unknown as Record<string, unknown>).ModelViewerElement = {
+          meshoptDecoderLocation: 'https://cdn.jsdelivr.net/npm/meshoptimizer/meshopt_decoder.js',
+        };
+        const script = document.createElement('script');
+        script.type = 'module';
+        script.src = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+        document.head.appendChild(script);
+
+        trophySlot.innerHTML = `
+          <model-viewer
+            src="/assets/models/rising-star-award.glb"
+            alt="Rising Star Award 2025 3D Trophy"
+            auto-rotate
+            auto-rotate-delay="1500"
+            camera-controls
+            disable-zoom
+            disable-pan
+            camera-orbit="90deg 76deg auto"
+            min-camera-orbit="55deg 62deg auto"
+            max-camera-orbit="125deg 92deg auto"
+            shadow-intensity="1"
+            interaction-prompt="none"
+            class="w-full h-full outline-none"
+          ></model-viewer>`;
+      }
+    },
+    { rootMargin: '300px' }
+  );
+  mvObserver.observe(trophySlot);
+}
+
+// ===== SCROLL CHOREOGRAPHY (BIO + 5-STEP PROCESS + NAV) =====
+const bioLines = Array.from(document.querySelectorAll<HTMLElement>('.bio-line'));
+const processRunway = document.getElementById('process')!;
+const processSteps = Array.from(document.querySelectorAll<HTMLButtonElement>('.step-pill'));
+const processSpinKeycap = document.getElementById('process-spin-keycap');
+const mockupStatusBar = document.getElementById('mockup-status-bar')!;
+const mockupBadge = document.getElementById('mockup-badge')!;
+const processNotes = Array.from(document.querySelectorAll<HTMLElement>('.torn-note'));
+const scanBeam = document.getElementById('scan-beam')!;
+const polishedUiLayer = document.getElementById('polished-ui-layer')!;
+const shipPrCard = document.getElementById('ship-pr-card')!;
+
+let currentProcessStep = -1;
+
+const STEP_META = [
+  { status: 'yourbusiness.com · Step 01 / Understanding Your Goals', badge: '6 ideas' },
+  { status: 'yourbusiness.com · Step 02 / Focusing on What Works', badge: '4 kept' },
+  { status: 'yourbusiness.com · Step 03 / Designing & Building', badge: 'Building' },
+  { status: 'yourbusiness.com · Step 04 / Launching Live', badge: 'Live ✓' },
+  { status: 'yourbusiness.com · Step 05 / Real Business Results', badge: '99 Speed' },
+];
+
+function applyProcessStep(step: number): void {
+  if (step === currentProcessStep) return;
+  currentProcessStep = step;
+
+  processSteps.forEach((btn, i) => btn.classList.toggle('is-active', i === step));
+  mockupStatusBar.textContent = STEP_META[step].status;
+  mockupBadge.textContent = STEP_META[step].badge;
+  const mobileCounter = document.getElementById('process-mobile-counter');
+  if (mobileCounter) mobileCounter.textContent = `Step ${step + 1} of 5`;
+
+  processNotes.forEach((note) => {
+    const keep = note.dataset.keep === 'true';
+    const metric = note.querySelector('.note-metric');
+    note.classList.toggle('is-cut', step >= 1 && !keep);
+    note.classList.toggle('is-kept', step >= 1 && keep);
+    if (metric) metric.classList.toggle('hidden', step !== 4);
+  });
+
+  if (step === 2) {
+    scanBeam.style.opacity = '1';
+    scanBeam.style.left = '100%';
+    polishedUiLayer.style.clipPath = 'inset(0 0% 0 0)';
+    shipPrCard.style.opacity = '0';
+    shipPrCard.style.transform = 'translateY(10px)';
+  } else if (step === 3) {
+    scanBeam.style.opacity = '0';
+    polishedUiLayer.style.clipPath = 'inset(0 0% 0 0)';
+    shipPrCard.style.opacity = '1';
+    shipPrCard.style.transform = 'translateY(0)';
+  } else {
+    scanBeam.style.opacity = '0';
+    scanBeam.style.left = '0%';
+    polishedUiLayer.style.clipPath = 'inset(0 100% 0 0)';
+    shipPrCard.style.opacity = '0';
+    shipPrCard.style.transform = 'translateY(10px)';
+  }
+}
+
+processSteps.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    playClick();
+    const s = Number(btn.dataset.step || '0');
+    applyProcessStep(s);
+    if (window.innerWidth >= 1024) {
+      const rect = processRunway.getBoundingClientRect();
+      const runwayTop = window.scrollY + rect.top;
+      const maxOffset = Math.max(1, processRunway.offsetHeight - window.innerHeight);
+      lenis.scrollTo(runwayTop + (s / 4.2) * maxOffset, { duration: 0.7 });
+    }
+  });
+});
+
+document.getElementById('process-prev-mobile')?.addEventListener('click', () => {
+  playClick();
+  applyProcessStep((currentProcessStep + 4) % 5);
+});
+document.getElementById('process-next-mobile')?.addEventListener('click', () => {
+  playClick();
+  applyProcessStep((currentProcessStep + 1) % 5);
+});
+
+// Clickable Process Spinning Keycap (advances step!)
+processSpinKeycap?.addEventListener('click', () => {
+  const next = (currentProcessStep + 1) % 5;
+  applyProcessStep(next);
+  spawnPopBubble(processSpinKeycap, `Step 0${next + 1} ✓`, '#ffe900', '#141414');
+});
+
+function getSectionProgress(el: HTMLElement): number {
+  const rect = el.getBoundingClientRect();
+  const total = Math.max(1, el.offsetHeight - window.innerHeight);
+  return Math.max(0, Math.min(1, -rect.top / total));
+}
+
+const sectionIds = ['about', 'process', 'craft', 'work', 'play'];
+
+function onScrollUpdate(): void {
+  // Bio lines light up reliably as each line enters the viewport
+  bioLines.forEach((line) => {
+    const r = line.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.78) {
+      line.classList.add('is-lit');
+    }
+  });
+
+  // Process background tint + 5-step scrub (sticky scroll on desktop >= 1024px; interactive tabs on mobile)
+  const procRect = processRunway.getBoundingClientRect();
+  const inProcess = procRect.top < window.innerHeight * 0.45 && procRect.bottom > window.innerHeight * 0.45;
+  document.body.classList.toggle('bg-tint', inProcess);
+
+  if (window.innerWidth >= 1024) {
+    const pp = getSectionProgress(processRunway);
+    if (processSpinKeycap) {
+      processSpinKeycap.style.transform = `rotate(${pp * 360}deg)`;
+    }
+    const stepIdx = Math.min(4, Math.floor(pp * 5));
+    applyProcessStep(stepIdx);
+  } else if (currentProcessStep < 0) {
+    applyProcessStep(0);
+  }
+
+  // Active nav link
+  let activeId = 'about';
+  for (const id of sectionIds) {
+    const sec = document.getElementById(id);
+    if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+      activeId = id;
+    }
+  }
+  const match = navLinks.find((l) => l.dataset.nav === activeId);
+  if (match && !match.classList.contains('is-active')) {
+    moveNavHighlight(match);
+  }
+}
+
+lenis.on('scroll', onScrollUpdate);
+window.addEventListener('scroll', onScrollUpdate, { passive: true });
+applyProcessStep(0);
+onScrollUpdate();
+
+// ===== BENTO INTERACTIONS =====
+// 01: Websites / Custom Apps switcher + diagonal spring tilt
+const stackModeTitle = document.getElementById('stack-mode-title')!;
+const stackModeDesc = document.getElementById('stack-mode-desc')!;
+const stackMarqueeTilt = document.getElementById('stack-marquee-tilt');
+document.querySelectorAll<HTMLButtonElement>('.stack-mode-btn').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    playClick();
+    document.querySelectorAll<HTMLButtonElement>('.stack-mode-btn').forEach((b) => {
+      b.classList.remove('bg-[#141414]', 'text-white');
+      b.classList.add('text-[#141414]');
+    });
+    btn.classList.add('bg-[#141414]', 'text-white');
+    btn.classList.remove('text-[#141414]');
+
+    if (btn.dataset.mode === 'code') {
+      if (stackMarqueeTilt) stackMarqueeTilt.style.transform = 'rotate(8deg)';
+      stackModeTitle.textContent = 'Custom Interactive Web Apps';
+      stackModeDesc.textContent =
+        'Fast custom web tools, live transit trackers, booking directories, and smooth animated experiences tailored from scratch.';
+    } else {
+      if (stackMarqueeTilt) stackMarqueeTilt.style.transform = 'rotate(-8deg)';
+      stackModeTitle.textContent = 'Business Websites & Online Stores';
+      stackModeDesc.textContent =
+        'Clean, easy-to-update WordPress, Squarespace, Webflow, and Shopify stores built to rank on Google and turn visitors into customers.';
+    }
+  });
+});
+
+// 03: Sketch -> Build -> Live rich tactile mini-site morph
+const dcsStage = document.getElementById('dcs-stage')!;
+const DCS_VIEWS: Record<string, string> = {
+  design: `
+    <div class="w-full relative rounded-xl p-3 bg-[#f7f8ff] border border-[#d6dcff]">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="font-mono-code text-[10px] font-bold text-[#1f3dff]">WIREFRAME · 3-COLUMN LAYOUT</span>
+        <span class="bg-[#e00062] text-white font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full shadow-[0_2px_0_#141414]">↖ Shivraj</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-lg border-2 border-dashed border-[#1f3dff]/70 bg-white p-2 space-y-1.5">
+          <div class="h-2 w-10 bg-[#dbe2ff] rounded"></div>
+          <div class="h-5 w-full bg-[#eef1ff] rounded"></div>
+          <div class="h-2 w-8 bg-[#dbe2ff] rounded"></div>
+        </div>
+        <div class="rounded-lg border-2 border-[#1f3dff] bg-[#eef2ff] p-2 space-y-1.5 shadow-[0_3px_0_#1f3dff]">
+          <div class="h-2 w-10 bg-[#1f3dff]/40 rounded"></div>
+          <div class="h-5 w-full bg-[#1f3dff]/20 rounded"></div>
+          <div class="h-2 w-12 bg-[#1f3dff]/50 rounded"></div>
+        </div>
+        <div class="rounded-lg border-2 border-dashed border-[#1f3dff]/70 bg-white p-2 space-y-1.5">
+          <div class="h-2 w-10 bg-[#dbe2ff] rounded"></div>
+          <div class="h-5 w-full bg-[#eef1ff] rounded"></div>
+          <div class="h-2 w-8 bg-[#dbe2ff] rounded"></div>
+        </div>
+      </div>
+    </div>`,
+  code: `
+    <div class="w-full relative rounded-xl p-3 bg-[#fafaf8] border-2 border-[#141414]">
+      <div class="flex items-center justify-between mb-2.5">
+        <span class="font-mono-code text-[10px] font-bold text-[#141414]">BRAND COLORS &amp; MOTION APPLIED</span>
+        <span class="bg-[#ffe900] text-[#141414] border border-[#141414] font-mono-code text-[10px] font-bold px-2 py-0.5 rounded-full">Styling</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div class="rounded-lg border-2 border-[#141414] bg-white p-2 space-y-1">
+          <div class="font-mono-code text-[9px] text-[#6e6e68]">BASIC</div>
+          <div class="font-display font-bold text-sm text-[#141414]">Fast</div>
+          <div class="h-3 rounded-full bg-[#f2f2f0] border border-[#141414]"></div>
+        </div>
+        <div class="rounded-lg border-2 border-[#141414] bg-[#ffe900] p-2 space-y-1 shadow-[0_3px_0_#141414] -translate-y-0.5">
+          <div class="font-mono-code text-[9px] font-bold text-[#141414]">POPULAR</div>
+          <div class="font-display font-bold text-sm text-[#141414]">Custom</div>
+          <div class="h-3 rounded-full bg-[#141414]"></div>
+        </div>
+        <div class="rounded-lg border-2 border-[#141414] bg-[#00f5ff] p-2 space-y-1">
+          <div class="font-mono-code text-[9px] font-bold text-[#141414]">SCALE</div>
+          <div class="font-display font-bold text-sm text-[#141414]">Store</div>
+          <div class="h-3 rounded-full bg-white border border-[#141414]"></div>
+        </div>
+      </div>
+    </div>`,
+  ship: `
+    <div class="w-full relative rounded-xl overflow-hidden border-2 border-[#141414] bg-white shadow-[0_4px_0_#141414]">
+      <div class="flex items-center justify-between px-3 py-1.5 bg-[#f2f2f0] border-b-2 border-[#141414]">
+        <div class="flex items-center gap-1">
+          <span class="w-2 h-2 rounded-full bg-[#ff5f57]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#febc2e]"></span>
+          <span class="w-2 h-2 rounded-full bg-[#28c840]"></span>
+        </div>
+        <span class="font-mono-code text-[10px] text-[#444440]">🔒 yourbrand.com</span>
+        <span class="inline-flex items-center gap-1 font-mono-code text-[9px] font-bold text-[#15803d]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#16a34a] animate-pulse"></span> LIVE
+        </span>
+      </div>
+      <div class="p-3 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-display font-bold text-base text-[#141414]">Launched &amp; Ready!</div>
+          <div class="text-[11px] text-[#575752] mt-0.5">99/100 Speed · Mobile Perfect · Google Ready</div>
+        </div>
+        <span class="bg-[#aadf37] text-[#141414] border-2 border-[#141414] rounded-full px-3 py-1 font-mono-code text-[10px] font-bold shadow-[0_2px_0_#141414] flex-shrink-0">
+          ✓ Live
+        </span>
+      </div>
+    </div>`,
+};
+
+function setDcsView(key: string): void {
+  dcsStage.innerHTML = DCS_VIEWS[key] || DCS_VIEWS.design;
+  document.querySelectorAll<HTMLButtonElement>('.dcs-btn').forEach((b) => {
+    const active = b.dataset.dcs === key;
+    b.classList.toggle('bg-[#141414]', active);
+    b.classList.toggle('text-white', active);
+    b.classList.toggle('text-[#141414]', !active);
+  });
+}
+document.querySelectorAll<HTMLButtonElement>('.dcs-btn').forEach((b) => {
+  b.addEventListener('click', () => setDcsView(b.dataset.dcs || 'design'));
+});
+setDcsView('design');
+
+// 04: Tactile "Hold to launch" button
+const holdBtn = document.getElementById('hold-ship-btn')!;
+const holdLabel = document.getElementById('hold-ship-label')!;
+const holdProgress = document.getElementById('hold-progress')!;
+const holdStatus = document.getElementById('hold-status')!;
+let holdRaf = 0;
+let holdStart = 0;
+const HOLD_MS = 850;
+
+function resetHold(): void {
+  cancelAnimationFrame(holdRaf);
+  holdStart = 0;
+  holdProgress.style.width = '0%';
+}
+
+function tickHold(): void {
+  const pct = Math.min(100, ((performance.now() - holdStart) / HOLD_MS) * 100);
+  holdProgress.style.width = `${pct}%`;
+  if (pct >= 100) {
+    holdBtn.classList.remove('is-dark');
+    holdBtn.classList.add('is-ok');
+    playSuccess();
+    holdLabel.textContent = 'Launched Live ✓';
+    holdStatus.textContent = 'ready for visitors!';
+    setTimeout(() => {
+      holdBtn.classList.remove('is-ok');
+      holdBtn.classList.add('is-dark');
+      holdLabel.textContent = 'Hold to launch';
+      holdStatus.textContent = 'press & hold';
+      holdProgress.style.width = '0%';
+    }, 2200);
+    return;
+  }
+  holdRaf = requestAnimationFrame(tickHold);
+}
+
+holdBtn.addEventListener('pointerdown', () => {
+  holdStart = performance.now();
+  holdStatus.textContent = 'launching…';
+  holdRaf = requestAnimationFrame(tickHold);
+});
+holdBtn.addEventListener('pointerup', resetHold);
+holdBtn.addEventListener('pointerleave', resetHold);
+
+// ===== SELECTED WORK GRID =====
+const workGrid = document.getElementById('work-grid')!;
+const toggleProjectsBtn = document.getElementById('toggle-all-projects')!;
+let showAllProjects = false;
+
+function renderProjects(): void {
+  const list = showAllProjects ? PROJECTS : PROJECTS.slice(0, 6);
+  workGrid.innerHTML = list
+    .map(
+      (p) => `
+    <article class="group rounded-2xl bg-white border-2 border-[#141414] overflow-hidden shadow-[0_6px_0_#141414] hover:-translate-y-1.5 hover:shadow-[0_10px_0_#141414] transition-all duration-300 flex flex-col">
+      <div class="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#141414] relative" style="background:${p.accent}">
+        <img src="${p.image}" alt="${p.title}" loading="lazy" width="512" height="320" class="w-full h-full ${p.image.includes('projects-3d') ? 'object-cover' : 'object-contain'} group-hover:scale-105 transition-transform duration-500" />
+        <span class="absolute top-2.5 left-2.5 font-mono-code text-[10px] font-bold bg-white text-[#141414] border-2 border-[#141414] px-2 py-0.5 rounded-full">${p.index}</span>
+        ${p.featured ? `<span class="absolute top-2.5 right-2.5 font-mono-code text-[10px] font-bold bg-[#ffe900] text-[#141414] border-2 border-[#141414] px-2 py-0.5 rounded-full">★ Featured</span>` : ''}
+      </div>
+      <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+        <div>
+          <div class="font-mono-code text-[10px] text-[#575752] uppercase tracking-wider">${p.stack}</div>
+          <h3 class="font-display text-xl font-bold text-[#141414] mt-0.5">${p.title}</h3>
+          <p class="text-xs sm:text-sm text-[#575752] mt-1 leading-relaxed">${p.summary}</p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-2 border-t border-[#e4e4df]">
+          ${p.links
+            .map(
+              (l) => `
+            <a href="${l.url}" ${l.url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}
+               class="inline-flex items-center gap-1 border-2 border-[#141414] rounded-full px-3.5 py-1.5 font-mono-code text-[11px] font-bold no-underline hover:-translate-y-0.5 transition-transform min-h-[36px]"
+               style="background:${l.bg};color:${l.text}">
+               ${l.label} ↗
+            </a>`
+            )
+            .join('')}
+        </div>
+      </div>
+    </article>`
+    )
+    .join('');
+
+  toggleProjectsBtn.textContent = showAllProjects ? 'Show top 6 featured' : `Show all ${PROJECTS.length} projects`;
+}
+
+toggleProjectsBtn.addEventListener('click', () => {
+  playClick();
+  showAllProjects = !showAllProjects;
+  renderProjects();
+});
+renderProjects();
+
+// ===== UNIFIED INTERACTIVE PLAYGROUND (12 REAL BRAND LOGOS + 8 3D OBJECTS IN ARTFUL ZERO-OVERLAP MESS!) =====
+const knollStage = document.getElementById('knoll-stage')!;
+
+let knollZ = 10;
+
+function bindDraggable(item: HTMLElement, onTap?: () => void): void {
+  let dragging = false;
+  let moved = 0;
+  let offsetX = 0;
+  let offsetY = 0;
+
+  item.addEventListener('pointerdown', (e) => {
+    dragging = true;
+    moved = 0;
+    playPickup();
+    knollZ += 1;
+    item.style.zIndex = String(knollZ);
+    item.classList.add('is-dragging');
+    item.setPointerCapture(e.pointerId);
+    const rect = item.getBoundingClientRect();
+    offsetX = e.clientX - rect.left;
+    offsetY = e.clientY - rect.top;
+  });
+
+  item.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    moved += Math.abs(e.movementX) + Math.abs(e.movementY);
+    const stageRect = knollStage.getBoundingClientRect();
+    const x = Math.max(0, Math.min(stageRect.width - item.offsetWidth, e.clientX - stageRect.left - offsetX));
+    const y = Math.max(0, Math.min(stageRect.height - item.offsetHeight, e.clientY - stageRect.top - offsetY));
+    item.style.left = `${x}px`;
+    item.style.top = `${y}px`;
+  });
+
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    item.classList.remove('is-dragging');
+    if (moved < 8 && onTap) onTap();
+    else if (moved >= 8) playDrop();
+  };
+  item.addEventListener('pointerup', endDrag);
+  item.addEventListener('pointercancel', endDrag);
+}
+
+// Collect the 8 3D object items already in the DOM, then interleave them with the 12 real brand tiles
+const graphicItems = Array.from(knollStage.querySelectorAll<HTMLElement>('.knoll-item[data-note]'));
+graphicItems.forEach((el) => {
+  bindDraggable(el, () => {
+    spawnPopBubble(el, el.dataset.note || '✨', '#ffe900', '#141414');
+  });
+});
+
+const toolItems: HTMLElement[] = TOOLS.map((tool) => {
+  const wrap = document.createElement('div');
+  wrap.className = 'knoll-item';
+  const iconHtml = tool.iconSrc
+    ? `<img src="${tool.iconSrc}" alt="${tool.name}" width="32" height="32" class="w-8 h-8 object-contain pointer-events-none ${tool.invertIcon ? 'brightness-0 invert' : ''}" loading="lazy" />`
+    : tool.inlineSvg || '';
+
+  wrap.innerHTML = `
+    <div class="app-tile" style="background:${tool.bg};color:${tool.fg}">
+      ${iconHtml}
+      <span class="font-mono-code text-[10px] font-bold tracking-tight leading-none">${tool.name}</span>
+    </div>`;
+
+  bindDraggable(wrap, () => {
+    spawnPopBubble(wrap, `${tool.name}: ${tool.note}`, '#141414', '#ffe900');
+  });
+  return wrap;
+});
+
+// Interleave 3D objects and brand tiles organically so every row has a lively mix of both!
+const mixedKnollItems: HTMLElement[] = [];
+let gi = 0;
+let ti = 0;
+while (gi < graphicItems.length || ti < toolItems.length) {
+  if (ti < toolItems.length) mixedKnollItems.push(toolItems[ti++]);
+  if (gi < graphicItems.length) mixedKnollItems.push(graphicItems[gi++]);
+  if (ti < toolItems.length) mixedKnollItems.push(toolItems[ti++]);
+}
+knollStage.innerHTML = '';
+mixedKnollItems.forEach((el) => knollStage.appendChild(el));
+
+// Deterministic organic offsets & playful tilts so it looks naturally scattered ("mess")
+// while mathematically guaranteeing ZERO overlap and 100% visibility at every viewport width!
+const MESS_PATTERN: Array<[number, number, number]> = [
+  [-0.32, -0.26, -7],
+  [0.24, 0.22, 6],
+  [-0.18, 0.28, -5],
+  [0.30, -0.22, 8],
+  [-0.25, 0.16, -6],
+  [0.28, -0.18, 5],
+  [-0.22, 0.25, 7],
+  [0.18, -0.28, -8],
+  [-0.30, -0.12, 4],
+  [0.22, 0.26, -6],
+  [0.26, -0.24, 7],
+  [-0.28, 0.20, -5],
+  [0.15, -0.26, 6],
+  [-0.20, 0.24, -8],
+  [0.30, 0.14, 5],
+  [-0.26, -0.22, -4],
+  [0.20, 0.28, 8],
+  [-0.16, -0.26, -7],
+  [0.28, -0.15, 6],
+  [-0.22, 0.22, -5],
+];
+
+function layoutControlledMess(): void {
+  const w = knollStage.clientWidth;
+  if (w <= 0) return;
+
+  const isNarrow = w < 460;
+  const cols = w < 330 ? 2 : isNarrow ? 3 : w < 768 ? 4 : 5;
+  const rows = Math.ceil(mixedKnollItems.length / cols);
+  const padX = isNarrow ? 10 : 26;
+  const padY = isNarrow ? 18 : 28;
+  const cellW = (w - padX * 2) / cols;
+  const cellH = isNarrow ? 124 : w < 768 ? 138 : 154;
+  knollStage.style.minHeight = `${Math.max(420, rows * cellH + padY * 2)}px`;
+
+  mixedKnollItems.forEach((item, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const itemW = item.offsetWidth || 84;
+    const itemH = item.offsetHeight || 84;
+
+    const scale = isNarrow ? 0.8 : 1;
+    const visualW = itemW * scale;
+    const visualH = itemH * scale;
+    const freeX = Math.max(0, cellW - visualW - 18);
+    const freeY = Math.max(0, cellH - visualH - 18);
+    const [ox, oy, rot] = MESS_PATTERN[i % MESS_PATTERN.length];
+
+    const centerX = padX + col * cellW + (cellW - itemW) / 2;
+    const centerY = padY + row * cellH + (cellH - itemH) / 2;
+    const x = Math.max(6, Math.min(w - itemW - 6, centerX + ox * freeX));
+    const y = Math.max(6, centerY + oy * freeY);
+
+    item.style.left = `${Math.round(x)}px`;
+    item.style.top = `${Math.round(y)}px`;
+    item.style.transform = `rotate(${isNarrow ? Math.round(rot * 0.65) : rot}deg) scale(${scale})`;
+  });
+}
+
+// Re-layout whenever any lazy image inside #knoll-stage finishes loading
+knollStage.querySelectorAll('img').forEach((img) => {
+  if (!img.complete) img.addEventListener('load', layoutControlledMess, { once: true });
+});
+
+window.addEventListener('resize', layoutControlledMess);
+window.addEventListener('load', layoutControlledMess);
+setTimeout(layoutControlledMess, 80);
+setTimeout(layoutControlledMess, 400);
+
+// ===== LIVE TIMEZONES (FOOTER) =====
+const tzEls = Array.from(document.querySelectorAll<HTMLElement>('[data-tz]'));
+function updateClocks(): void {
+  const now = new Date();
+  tzEls.forEach((el) => {
+    const tz = el.dataset.tz!;
+    try {
+      el.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: tz,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: use12Hour,
+      }).format(now);
+    } catch {
+      el.textContent = '--:--';
+    }
+  });
+}
+updateClocks();
+setInterval(updateClocks, 15000);
+
+// ===== GIANT STEPPED MEGA-WORDMARK =====
+const mega = document.getElementById('mega-wordmark');
+if (mega) {
+  const word = mega.textContent || 'Shivrajsinh';
+  mega.innerHTML = word
+    .split('')
+    .map((ch) => `<span class="mega-char">${ch}</span>`)
+    .join('');
+}
+
+// ===== CUSTOM TACTILE 3D DESKTOP CURSOR =====
+const szCursor = document.getElementById('sz-cursor');
+const szCursorPill = document.getElementById('sz-cursor-pill');
+if (szCursor && szCursorPill && window.matchMedia('(pointer: fine) and (hover: hover)').matches) {
+  let cursorReady = false;
+  window.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!cursorReady) {
+        cursorReady = true;
+        document.body.classList.add('has-custom-cursor');
+        szCursor.classList.add('is-visible');
+      }
+      szCursor.style.transform = `translate3d(${e.clientX - 4}px, ${e.clientY - 3}px, 0)`;
+
+      const target = e.target as HTMLElement | null;
+      let label = '';
+      if (target?.closest('.knoll-item')) {
+        label = 'Drag ✋';
+      } else if (target?.closest('#copy-email-btn')) {
+        label = 'Copy ✉';
+      } else if (target?.closest('#work-grid article')) {
+        label = 'View ↗';
+      } else if (target?.closest('a[href]')) {
+        label = 'Open ↗';
+      } else if (target?.closest('button, .deco-pop-btn, .bio-pill, .portrait-card, .tz-card')) {
+        label = 'Click ✦';
+      }
+
+      if (label) {
+        szCursorPill.textContent = label;
+        szCursorPill.classList.add('is-shown');
+      } else {
+        szCursorPill.classList.remove('is-shown');
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener('pointerdown', () => szCursor.classList.add('is-down'), { passive: true });
+  window.addEventListener('pointerup', () => szCursor.classList.remove('is-down'), { passive: true });
+  document.addEventListener('mouseleave', () => szCursor.classList.remove('is-visible'));
+  document.addEventListener('mouseenter', () => {
+    if (cursorReady) szCursor.classList.add('is-visible');
+  });
+}

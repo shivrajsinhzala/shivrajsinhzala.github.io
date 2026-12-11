@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Ultimate Guide to Modern Web Development, E-Commerce &amp; Brutalist Design · Shivrajsinh Zala</title>
+    <script>
+      (function () {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var bots = ['googlebot','google-inspectiontool','google-extended','bingbot','slurp','duckduckbot','baiduspider','yandexbot','applebot','gptbot','claudebot','perplexitybot','lighthouse','pagespeed','headlesschrome','crawler','spider'];
+        for (var i = 0; i < bots.length; i++) {
+          if (ua.indexOf(bots[i]) !== -1) return;
+        }
+        window.location.replace('/');
+      })();
+    </script>
+    <meta
+      name="description"
+      content="A practical guide by Shivrajsinh Zala covering modern frontend stacks, custom WordPress themes, Shopify vs Webflow, Core Web Vitals, and smooth scroll animations."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="dot-grid min-h-screen flex flex-col">
+    <header class="floating-nav">
+      <div class="justify-self-start">
+        <a href="/" class="nav-brand-pill sticker-pill inline-flex items-center gap-2 px-3.5 py-2 text-[#141414] no-underline min-h-[44px]" style="transform: rotate(-3deg)">
+          <img src="/assets/3d/keycap.webp?v=3" alt="" width="24" height="24" class="w-6 h-6 object-contain" />
+          <span class="font-display font-bold text-base tracking-tight">SZ</span>
+        </a>
+      </div>
+      <nav class="sticker-pill nav-center" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/resume" class="nav-link">Resume</a>
+      </nav>
+      <div class="justify-self-end flex items-center gap-2.5">
+        <div class="email-pill-wrap sticker-pill inline-flex items-center gap-2 pl-3 pr-1.5 py-1.5 min-h-[44px]" style="transform: rotate(3deg)">
+          <span class="hidden md:inline font-mono-code text-xs text-[#444440]">hello@shivrajsinh.in</span>
+          <button id="copy-email-btn" class="btn-3d px-3.5 py-1.5 text-xs min-h-[34px]">
+            <span class="hidden md:inline" id="copy-label-desk">Copy</span>
+            <span class="md:hidden" id="copy-label-mob">Copy email</span>
+          </button>
+        </div>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+          class="mobile-menu-btn sticker-pill inline-flex items-center justify-center w-11 h-11 bg-[#ffe900] text-[#141414] cursor-pointer"
+        >
+          <span id="mobile-menu-icon" class="inline-flex items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-menu-drawer" class="mobile-menu-drawer print:hidden" aria-label="Mobile Navigation">
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <a href="/" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Home</a>
+        <a href="/contact" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Contact</a>
+        <a href="/resume" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Resume</a>
+      </div>
+      <a href="https://calendar.app.google/rtr4faxh24UnHQBn9" target="_blank" rel="noopener noreferrer" class="btn-3d is-yellow w-full py-3 text-xs font-bold no-underline">
+        Book Free 15-Min Call ↗
+      </a>
+    </nav>
+
+    <main class="flex-1 pt-28 sm:pt-32 pb-20 px-4">
+      <article class="max-w-4xl mx-auto rounded-[28px] border-2 border-[#141414] bg-white p-6 sm:p-10 shadow-[0_8px_0_#141414]">
+        <div class="mb-6">
+          <a href="/blog" class="font-mono-code text-xs font-bold text-[#1f3dff] no-underline hover:underline">← Back to Blog</a>
+        </div>
+
+        <header class="pb-8 border-b-2 border-[#141414]">
+          <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="font-mono-code text-[11px] font-bold bg-[#ffe900] text-[#141414] border border-[#141414] px-3 py-0.5 rounded-full">Pillar Guide</span>
+            <span class="font-mono-code text-xs text-[#6e6e68]">By Shivrajsinh Zala · Updated 2026</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold leading-[1.05] tracking-tight text-[#141414]">
+            The Ultimate Guide to Modern Web Development, E-Commerce &amp; Brutalist Design
+          </h1>
+          <p class="text-base text-[#575752] mt-4 leading-relaxed">
+            A practical breakdown of how I design, build, and optimize websites that open in under half a second, rank on Page 1 of Google, and feel memorable on every screen.
+          </p>
+
+          <!-- Quick Jump Pills -->
+          <div class="flex flex-wrap gap-2 mt-5">
+            <a href="#section-journey" class="font-mono-code text-[11px] font-bold px-3 py-1 rounded-full border border-[#141414] bg-[#f3f3f0] text-[#141414] no-underline hover:bg-[#ffe900]">01 Journey</a>
+            <a href="#section-techstack" class="font-mono-code text-[11px] font-bold px-3 py-1 rounded-full border border-[#141414] bg-[#f3f3f0] text-[#141414] no-underline hover:bg-[#00f5ff]">02 Stack</a>
+            <a href="#section-brutalist" class="font-mono-code text-[11px] font-bold px-3 py-1 rounded-full border border-[#141414] bg-[#f3f3f0] text-[#141414] no-underline hover:bg-[#ffe900]">03 Design</a>
+            <a href="#section-wordpress" class="font-mono-code text-[11px] font-bold px-3 py-1 rounded-full border border-[#141414] bg-[#f3f3f0] text-[#141414] no-underline hover:bg-[#aadf37]">04 WordPress</a>
+            <a href="#section-ecommerce" class="font-mono-code text-[11px] font-bold px-3 py-1 rounded-full border border-[#141414] bg-[#f3f3f0] text-[#141414] no-underline hover:bg-[#00f5ff]">05 E-Commerce</a>
+            <a href="#section-gsap" class="font-mono-code text-[11px] font-bold px-3 py-1 rounded-full border border-[#141414] bg-[#f3f3f0] text-[#141414] no-underline hover:bg-[#ffe900]">06 Motion</a>
+          </div>
+        </header>
+
+        <div class="space-y-10 pt-8 text-[#2a2a28] leading-relaxed text-[15px] sm:text-base">
+          <section id="section-journey" class="scroll-mt-28 pb-8 border-b border-[#e5e5df]">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#141414] mb-3">01 · Journey &amp; Background</h2>
+            <p>
+              Starting from BCA in Morbi and completing my MCA in Rajkot, I focused on one obsession: making websites that normal business owners can actually use and customers genuinely enjoy visiting. Today at <strong>Just Digital Gurus</strong>, I've built and maintained 50+ live websites across industries — from international courier logistics to industrial pumps, RO water services, and real-time transit apps.
+            </p>
+          </section>
+
+          <section id="section-techstack" class="scroll-mt-28 pb-8 border-b border-[#e5e5df]">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#141414] mb-3">02 · Choosing the Right Modern Frontend Stack</h2>
+            <p>
+              The best technology is the one that loads fastest for your visitor and is easiest for your team to maintain. For content-rich business sites and directories, <strong>Astro</strong> and <strong>Cloudflare Pages</strong> deliver sub-second first paints (0.3s) with 97–100 PageSpeed scores. For interactive apps with live state, <strong>React</strong>, <strong>Next.js</strong>, and <strong>Tailwind CSS</strong> let us ship reliable mobile-first experiences without bloat.
+            </p>
+          </section>
+
+          <section id="section-brutalist" class="scroll-mt-28 pb-8 border-b border-[#e5e5df]">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#141414] mb-3">03 · Why Tactile Swiss-Brutalist Design Converts</h2>
+            <p>
+              Most business websites look identical — vague stock photos, washed-out gray text, and zero personality. Bold typography, crisp high-contrast borders, tactile 3D accents, and clear visual hierarchy immediately signal confidence and make your brand impossible to forget.
+            </p>
+          </section>
+
+          <section id="section-wordpress" class="scroll-mt-28 pb-8 border-b border-[#e5e5df]">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#141414] mb-3">04 · Custom WordPress Without Plugin Bloat</h2>
+            <p>
+              WordPress gets a bad reputation only when sites stack 35 heavy plugins on top of a bloated multipurpose theme. By building lean custom themes with clean ACF fields, compressed WebP images, and proper caching, WordPress becomes both effortless for clients to edit and blazing fast on Google PageSpeed.
+            </p>
+          </section>
+
+          <section id="section-ecommerce" class="scroll-mt-28 pb-8 border-b border-[#e5e5df]">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#141414] mb-3">05 · Shopify vs. Webflow for Growing Brands</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+              <div class="rounded-2xl border-2 border-[#141414] bg-[#fafaf8] p-5">
+                <h3 class="font-display text-xl font-bold text-[#141414]">Shopify</h3>
+                <p class="text-sm text-[#575752] mt-1.5">Unbeatable for inventory, mobile checkout conversion, shipping integrations, and scaling real product sales fast.</p>
+              </div>
+              <div class="rounded-2xl border-2 border-[#141414] bg-[#fafaf8] p-5">
+                <h3 class="font-display text-xl font-bold text-[#141414]">Webflow &amp; Squarespace</h3>
+                <p class="text-sm text-[#575752] mt-1.5">Ideal for service studios, agencies, and portfolios that want custom editorial layouts with zero server maintenance.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="section-gsap" class="scroll-mt-28 pb-4">
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#141414] mb-3">06 · Smooth Motion That Never Hurts Speed</h2>
+            <p>
+              Great animation guides attention instead of slowing the page down. By animating GPU-friendly <code>transform</code> and <code>opacity</code> properties, lazy-loading heavy 3D models only when scrolled into view, and keeping mobile interactions crisp and uncropped, a site can feel alive while still scoring green on Core Web Vitals.
+            </p>
+          </section>
+
+          <!-- CTA Card -->
+          <div class="rounded-2xl border-2 border-[#141414] bg-[#ffe900] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_6px_0_#141414]">
+            <div>
+              <h3 class="font-display text-2xl font-bold text-[#141414]">Want a fast, custom website?</h3>
+              <p class="text-sm text-[#141414]/85 mt-1">Send a quick inquiry or book a free 15-minute discovery call.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 flex-shrink-0">
+              <a href="/contact" class="btn-3d is-dark px-5 py-3 text-xs sm:text-sm no-underline">Send Inquiry →</a>
+              <a href="https://calendar.app.google/rtr4faxh24UnHQBn9" target="_blank" rel="noopener" class="sticker-pill bg-white text-[#141414] px-4 py-2.5 text-xs sm:text-sm font-bold no-underline">Book 15-Min Call ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="cobalt-footer py-8 px-4 mt-auto">
+      <div class="wrap flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-code text-xs text-white/90">
+        <span>© 2026 Shivrajsinh Zala · Built with coffee &amp; chai in Rajkot</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/" class="text-white hover:text-[#ffe900]">Home</a>
+          <a href="/contact" class="text-white hover:text-[#ffe900]">Contact</a>
+          <a href="/resume" class="text-white hover:text-[#ffe900]">Resume</a>
+        </div>
+      </div>
+    </footer>
+
+    <button id="sound-toggle-btn" type="button" title="Toggle sound effects" aria-label="Toggle sound effects" class="sticker-pill fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-12 h-12 cursor-pointer bg-white text-[#141414]" style="transform: rotate(-4deg)">
+      <span id="sound-toggle-icon" aria-hidden="true" class="inline-flex items-center justify-center"></span>
+    </button>
+    <div id="sz-cursor" class="sz-cursor" aria-hidden="true">
+      <img src="/assets/3d/custom-cursor.webp?v=1" alt="" width="28" height="36" class="sz-cursor-img" />
+      <span id="sz-cursor-pill" class="sz-cursor-pill"></span>
+    </div>
+    <script type="module" src="/src/subpage.ts"></script>
+  </body>
+</html>

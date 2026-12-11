@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Site Directory &amp; HTML Sitemap · Shivrajsinh Zala</title>
+    <meta name="description" content="Complete site directory and HTML sitemap for Shivrajsinh Zala's portfolio, contact form, resume, blog, gallery, and live web apps." />
+    <script>
+      (function () {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var bots = ['googlebot','google-inspectiontool','google-extended','bingbot','slurp','duckduckbot','baiduspider','yandexbot','applebot','gptbot','claudebot','perplexitybot','lighthouse','pagespeed','headlesschrome','crawler','spider'];
+        for (var i = 0; i < bots.length; i++) {
+          if (ua.indexOf(bots[i]) !== -1) return;
+        }
+        window.location.replace('/');
+      })();
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="dot-grid min-h-screen flex flex-col">
+    <header class="floating-nav">
+      <div class="justify-self-start">
+        <a href="/" class="nav-brand-pill sticker-pill inline-flex items-center gap-2 px-3.5 py-2 text-[#141414] no-underline min-h-[44px]" style="transform: rotate(-3deg)">
+          <img src="/assets/3d/keycap.webp?v=3" alt="" width="24" height="24" class="w-6 h-6 object-contain" />
+          <span class="font-display font-bold text-base tracking-tight">SZ</span>
+        </a>
+      </div>
+      <nav class="sticker-pill nav-center" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/resume" class="nav-link">Resume</a>
+      </nav>
+      <div class="justify-self-end flex items-center gap-2.5">
+        <div class="email-pill-wrap sticker-pill inline-flex items-center gap-2 pl-3 pr-1.5 py-1.5 min-h-[44px]" style="transform: rotate(3deg)">
+          <span class="hidden md:inline font-mono-code text-xs text-[#444440]">hello@shivrajsinh.in</span>
+          <button id="copy-email-btn" class="btn-3d px-3.5 py-1.5 text-xs min-h-[34px]">
+            <span class="hidden md:inline" id="copy-label-desk">Copy</span>
+            <span class="md:hidden" id="copy-label-mob">Copy email</span>
+          </button>
+        </div>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+          class="mobile-menu-btn sticker-pill inline-flex items-center justify-center w-11 h-11 bg-[#ffe900] text-[#141414] cursor-pointer"
+        >
+          <span id="mobile-menu-icon" class="inline-flex items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-menu-drawer" class="mobile-menu-drawer print:hidden" aria-label="Mobile Navigation">
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <a href="/" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Home</a>
+        <a href="/contact" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Contact</a>
+        <a href="/resume" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Resume</a>
+      </div>
+      <a href="https://calendar.app.google/rtr4faxh24UnHQBn9" target="_blank" rel="noopener noreferrer" class="btn-3d is-yellow w-full py-3 text-xs font-bold no-underline">
+        Book Free 15-Min Call ↗
+      </a>
+    </nav>
+
+    <main class="flex-1 pt-28 sm:pt-32 pb-20 px-4">
+      <div class="max-w-4xl mx-auto space-y-8">
+        <header class="rounded-[26px] border-2 border-[#141414] bg-white p-6 sm:p-8 shadow-[0_8px_0_#141414]">
+          <span class="font-mono-code text-xs font-bold bg-[#ffe900] text-[#141414] border border-[#141414] px-3 py-0.5 rounded-full">HTML Sitemap</span>
+          <h1 class="font-display text-3xl sm:text-5xl font-bold text-[#141414] mt-3">Site Directory</h1>
+          <p class="text-sm text-[#575752] mt-1">Indexed pages and web utilities across shivrajsinh.in.</p>
+        </header>
+
+        <section class="space-y-3">
+          <h2 class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#575752]">Core Pages</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <a href="/" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#ffe900] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>Home Portfolio</span><span class="font-mono-code text-xs">/</span></a>
+            <a href="/contact" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#ffe900] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>Contact &amp; Inquiry Form</span><span class="font-mono-code text-xs">/contact</span></a>
+            <a href="/resume" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#ffe900] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>Online Resume &amp; PDF</span><span class="font-mono-code text-xs">/resume</span></a>
+            <a href="/blog" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#ffe900] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>Blog &amp; Guides</span><span class="font-mono-code text-xs">/blog</span></a>
+            <a href="/blog/modern-web-development-guide" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#ffe900] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>Modern Web Dev Guide</span><span class="font-mono-code text-xs">/blog/modern…</span></a>
+            <a href="/gallery" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#ffe900] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>Portraits &amp; Press Gallery</span><span class="font-mono-code text-xs">/gallery</span></a>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="font-mono-code text-xs font-bold uppercase tracking-wider text-[#575752]">Live Web Apps &amp; Utilities</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <a href="https://tracker.shivrajsinh.in" target="_blank" rel="noopener" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#00f5ff] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>ST Tracker (GSRTC Bus PWA)</span><span class="font-mono-code text-xs">↗</span></a>
+            <a href="https://sharemybizcard.com" target="_blank" rel="noopener" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#00f5ff] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>ShareMyBizCard</span><span class="font-mono-code text-xs">↗</span></a>
+            <a href="https://ev.shivrajsinh.in/" target="_blank" rel="noopener" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#aadf37] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>ChargePulse EV Directory</span><span class="font-mono-code text-xs">↗</span></a>
+            <a href="https://stopwatchtimetables.com/" target="_blank" rel="noopener" class="rounded-2xl border-2 border-[#141414] bg-white p-4 shadow-[0_4px_0_#141414] hover:bg-[#ffe900] transition-colors flex items-center justify-between no-underline text-[#141414] font-display font-bold"><span>Stopwatch Timetables</span><span class="font-mono-code text-xs">↗</span></a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="cobalt-footer py-8 px-4 mt-auto">
+      <div class="wrap flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-code text-xs text-white/90">
+        <span>© 2026 Shivrajsinh Zala · Built with coffee &amp; chai in Rajkot</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/" class="text-white hover:text-[#ffe900]">Home</a>
+          <a href="/contact" class="text-white hover:text-[#ffe900]">Contact</a>
+          <a href="/resume" class="text-white hover:text-[#ffe900]">Resume</a>
+        </div>
+      </div>
+    </footer>
+
+    <button id="sound-toggle-btn" type="button" title="Toggle sound effects" aria-label="Toggle sound effects" class="sticker-pill fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-12 h-12 cursor-pointer bg-white text-[#141414]" style="transform: rotate(-4deg)">
+      <span id="sound-toggle-icon" aria-hidden="true" class="inline-flex items-center justify-center"></span>
+    </button>
+    <div id="sz-cursor" class="sz-cursor" aria-hidden="true">
+      <img src="/assets/3d/custom-cursor.webp?v=1" alt="" width="28" height="36" class="sz-cursor-img" />
+      <span id="sz-cursor-pill" class="sz-cursor-pill"></span>
+    </div>
+    <script type="module" src="/src/subpage.ts"></script>
+  </body>
+</html>

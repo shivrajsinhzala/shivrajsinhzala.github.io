@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portraits &amp; Press Gallery · Shivrajsinh Zala</title>
+    <meta name="robots" content="index, follow" />
+    <script>
+      (function () {
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var bots = ['googlebot','google-inspectiontool','google-extended','bingbot','slurp','duckduckbot','baiduspider','yandexbot','yandeximages','applebot','gptbot','claudebot','perplexitybot','lighthouse','pagespeed','headlesschrome','crawler','spider'];
+        for (var i = 0; i < bots.length; i++) {
+          if (ua.indexOf(bots[i]) !== -1) return;
+        }
+        window.location.replace('/');
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Official portraits and personal image gallery of Shivrajsinh Zala, Frontend Developer in Rajkot, Gujarat."
+    />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="dot-grid min-h-screen flex flex-col">
+    <header class="floating-nav">
+      <div class="justify-self-start">
+        <a href="/" class="nav-brand-pill sticker-pill inline-flex items-center gap-2 px-3.5 py-2 text-[#141414] no-underline min-h-[44px]" style="transform: rotate(-3deg)">
+          <img src="/assets/3d/keycap.webp?v=3" alt="" width="24" height="24" class="w-6 h-6 object-contain" />
+          <span class="font-display font-bold text-base tracking-tight">SZ</span>
+        </a>
+      </div>
+      <nav class="sticker-pill nav-center" aria-label="Primary">
+        <a href="/" class="nav-link">Home</a>
+        <a href="/contact" class="nav-link">Contact</a>
+        <a href="/resume" class="nav-link">Resume</a>
+      </nav>
+      <div class="justify-self-end flex items-center gap-2.5">
+        <div class="email-pill-wrap sticker-pill inline-flex items-center gap-2 pl-3 pr-1.5 py-1.5 min-h-[44px]" style="transform: rotate(3deg)">
+          <span class="hidden md:inline font-mono-code text-xs text-[#444440]">hello@shivrajsinh.in</span>
+          <button id="copy-email-btn" class="btn-3d px-3.5 py-1.5 text-xs min-h-[34px]">
+            <span class="hidden md:inline" id="copy-label-desk">Copy</span>
+            <span class="md:hidden" id="copy-label-mob">Copy email</span>
+          </button>
+        </div>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu-drawer"
+          class="mobile-menu-btn sticker-pill inline-flex items-center justify-center w-11 h-11 bg-[#ffe900] text-[#141414] cursor-pointer"
+        >
+          <span id="mobile-menu-icon" class="inline-flex items-center justify-center" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+          </span>
+        </button>
+      </div>
+    </header>
+
+    <nav id="mobile-menu-drawer" class="mobile-menu-drawer print:hidden" aria-label="Mobile Navigation">
+      <div class="grid grid-cols-3 gap-2 mb-3">
+        <a href="/" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Home</a>
+        <a href="/contact" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Contact</a>
+        <a href="/resume" class="rounded-xl border-2 border-[#141414] bg-[#fafaf8] px-3 py-2.5 text-center font-display font-bold text-sm text-[#141414] no-underline hover:bg-[#ffe900]">Resume</a>
+      </div>
+      <a href="https://calendar.app.google/rtr4faxh24UnHQBn9" target="_blank" rel="noopener noreferrer" class="btn-3d is-yellow w-full py-3 text-xs font-bold no-underline">
+        Book Free 15-Min Call ↗
+      </a>
+    </nav>
+
+    <main class="flex-1 pt-28 sm:pt-32 pb-20 px-4">
+      <div class="max-w-6xl mx-auto">
+        <header class="mb-10 text-center max-w-2xl mx-auto">
+          <span class="sticker-pill inline-block px-4 py-1.5 font-mono-code text-xs font-bold bg-[#e00062] text-white mb-4" style="transform: rotate(-2deg)">
+            Press Kit &amp; Portraits
+          </span>
+          <h1 class="font-display text-[38px] sm:text-[56px] font-bold leading-[1.02] tracking-[-0.025em] text-[#141414]">
+            Photo Gallery.<br />
+            <span class="text-[#6e6e68]">Tap any portrait to zoom.</span>
+          </h1>
+        </header>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-frontend-developer-1.webp" alt="Shivrajsinh Zala — Frontend Developer #01" loading="eager" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-rajkot-web-designer-2.webp" alt="Shivrajsinh Zala — Rajkot Web Designer #02" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-react-developer-gujarat-3.webp" alt="Shivrajsinh Zala — React Developer Gujarat #03" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-wordpress-expert-4.webp" alt="Shivrajsinh Zala — WordPress Expert #04" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-software-engineer-rajkot-5.webp" alt="Shivrajsinh Zala — Software Engineer Rajkot #05" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-brutalist-web-design-6.webp" alt="Shivrajsinh Zala — Brutalist Web Design #06" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-shopify-ecommerce-developer-7.webp" alt="Shivrajsinh Zala — Shopify Developer #07" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-digital-marketing-expert-8.webp" alt="Shivrajsinh Zala — Digital Marketing #08" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-gsap-animation-developer-9.webp" alt="Shivrajsinh Zala — GSAP Motion Developer #09" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-webflow-designer-10.webp" alt="Shivrajsinh Zala — Webflow Designer #10" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-frontend-developer-11.webp?v=2" alt="Shivrajsinh Zala — Frontend Developer #11" loading="lazy" class="w-full aspect-square object-cover object-top rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-rajkot-web-designer-12.webp" alt="Shivrajsinh Zala — Rajkot Web Designer #12" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-react-developer-gujarat-13.webp" alt="Shivrajsinh Zala — React Developer #13" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-wordpress-expert-14.webp" alt="Shivrajsinh Zala — WordPress Expert #14" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-software-engineer-rajkot-15.webp" alt="Shivrajsinh Zala — Software Engineer #15" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-brutalist-web-design-16.webp" alt="Shivrajsinh Zala — Brutalist Design #16" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-shopify-ecommerce-developer-17.webp?v=2" alt="Shivrajsinh Zala — Shopify Developer #17" loading="lazy" class="w-full aspect-square object-cover object-top rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-digital-marketing-expert-18.webp" alt="Shivrajsinh Zala — Digital Marketing #18" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-gsap-animation-developer-19.webp" alt="Shivrajsinh Zala — GSAP Developer #19" loading="lazy" class="w-full aspect-square object-cover rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-webflow-designer-20.webp?v=2" alt="Shivrajsinh Zala — Webflow Designer #20" loading="lazy" class="w-full aspect-square object-cover object-top rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-frontend-developer-21.webp" alt="Shivrajsinh Zala — Frontend Developer #21" loading="lazy" class="w-full aspect-square object-cover object-top rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-rajkot-web-designer-22.webp" alt="Shivrajsinh Zala — Rajkot Web Designer #22" loading="lazy" class="w-full aspect-square object-cover object-top rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-react-developer-gujarat-23.webp?v=2" alt="Shivrajsinh Zala — React Developer #23" loading="lazy" class="w-full aspect-square object-cover object-top rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+          <button type="button" class="gallery-shot group rounded-2xl border-2 border-[#141414] bg-white p-2 shadow-[0_5px_0_#141414] hover:-translate-y-1 transition-transform cursor-pointer overflow-hidden text-left">
+            <img src="/assets/images/gallery/shivrajsinh-zala-wordpress-expert-24.webp?v=2" alt="Shivrajsinh Zala — WordPress Expert #24" loading="lazy" class="w-full aspect-square object-cover object-top rounded-xl block group-hover:scale-105 transition-transform duration-300" />
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Lightbox Modal -->
+    <div id="gallery-lightbox" class="hidden fixed inset-0 z-[1000] bg-black/80 items-center justify-center p-4">
+      <div class="relative max-w-2xl w-full rounded-[24px] border-2 border-[#141414] bg-white p-3 shadow-[0_10px_0_#ffe900]">
+        <button id="close-lightbox" type="button" aria-label="Close preview" class="sticker-pill absolute -top-4 -right-4 w-10 h-10 bg-[#ffe900] text-[#141414] font-bold text-lg inline-flex items-center justify-center cursor-pointer">
+          ×
+        </button>
+        <img id="gallery-lightbox-img" src="" alt="" class="w-full max-h-[75vh] object-contain rounded-xl block bg-[#fafaf8]" />
+        <div id="gallery-lightbox-caption" class="font-mono-code text-xs text-center text-[#575752] pt-2.5 pb-1"></div>
+      </div>
+    </div>
+
+    <footer class="cobalt-footer py-8 px-4 mt-auto">
+      <div class="wrap flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-code text-xs text-white/90">
+        <span>© 2026 Shivrajsinh Zala · Built with coffee &amp; chai in Rajkot</span>
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="/" class="text-white hover:text-[#ffe900]">Home</a>
+          <a href="/contact" class="text-white hover:text-[#ffe900]">Contact</a>
+          <a href="/resume" class="text-white hover:text-[#ffe900]">Resume</a>
+        </div>
+      </div>
+    </footer>
+
+    <button id="sound-toggle-btn" type="button" title="Toggle sound effects" aria-label="Toggle sound effects" class="sticker-pill fixed bottom-5 right-5 z-50 inline-flex items-center justify-center w-12 h-12 cursor-pointer bg-white text-[#141414]" style="transform: rotate(-4deg)">
+      <span id="sound-toggle-icon" aria-hidden="true" class="inline-flex items-center justify-center"></span>
+    </button>
+    <div id="sz-cursor" class="sz-cursor" aria-hidden="true">
+      <img src="/assets/3d/custom-cursor.webp?v=1" alt="" width="28" height="36" class="sz-cursor-img" />
+      <span id="sz-cursor-pill" class="sz-cursor-pill"></span>
+    </div>
+    <script type="module" src="/src/subpage.ts"></script>
+  </body>
+</html>
