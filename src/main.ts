@@ -228,6 +228,44 @@ function spawnPopBubble(anchor: HTMLElement, text: string, bg = '#ffe900', fg = 
     b.style.transform = 'translate(-50%, -44px) scale(0.95)';
   }, 1500);
   setTimeout(() => b.remove(), 2000);
+  spawnConfettiBurst(anchor, 8);
+}
+
+// ===== BURST CONFETTI HELPER =====
+const CONFETTI_COLORS = ['#ffe900', '#00f5ff', '#aadf37', '#e00062', '#1f3dff', '#ffffff'];
+function spawnConfettiBurst(anchor: HTMLElement, count = 8): void {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rect = anchor.getBoundingClientRect();
+  const cx = Math.min(window.innerWidth - 20, Math.max(20, rect.left + rect.width / 2));
+  const cy = Math.min(window.innerHeight - 20, Math.max(20, rect.top + rect.height / 2));
+
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('div');
+    const size = 6 + (i % 3) * 2;
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+    const dist = 34 + Math.random() * 44;
+    const dx = Math.round(Math.cos(angle) * dist);
+    const dy = Math.round(Math.sin(angle) * dist - 18);
+    const rot = Math.round((Math.random() - 0.5) * 320);
+
+    piece.className = `sz-confetti ${i % 2 === 0 ? 'rounded-full' : 'rounded-[2px]'}`;
+    piece.style.width = `${size}px`;
+    piece.style.height = `${size}px`;
+    piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+    piece.style.left = `${cx}px`;
+    piece.style.top = `${cy}px`;
+    piece.style.opacity = '1';
+    piece.style.transform = 'translate(-50%, -50%) scale(0.5)';
+    document.body.appendChild(piece);
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        piece.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) rotate(${rot}deg) scale(1)`;
+        piece.style.opacity = '0';
+      });
+    });
+    setTimeout(() => piece.remove(), 750);
+  }
 }
 
 // Clickable Hero Coffee & Chai Cup
@@ -253,10 +291,71 @@ portraitCard?.addEventListener('click', () => {
     portraitCornerBadge.textContent = PORTRAIT_BADGES[badgeIdx % PORTRAIT_BADGES.length];
     badgeIdx++;
   }
+  spawnConfettiBurst(portraitCard, 10);
   portraitCard.style.transform = 'scale(0.97) rotate(-2deg)';
   setTimeout(() => {
     portraitCard.style.transform = '';
   }, 260);
+});
+
+// Clickable Hero Headline + Section Stickers + Credential & Proof Cards
+const heroHeadline = document.querySelector<HTMLElement>('#hero-section h1, main h1');
+if (heroHeadline) {
+  heroHeadline.style.cursor = 'pointer';
+  heroHeadline.addEventListener('click', () => {
+    heroHeadline.style.transition = 'transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    heroHeadline.style.transform = 'scale(0.98) rotate(-0.6deg)';
+    setTimeout(() => {
+      heroHeadline.style.transform = '';
+    }, 320);
+    spawnPopBubble(heroHeadline, '✨ Built in Rajkot · Loved worldwide!', '#ffe900', '#141414');
+  });
+}
+
+document.querySelectorAll<HTMLElement>('section .sticker-pill').forEach((pill) => {
+  pill.style.cursor = 'pointer';
+  pill.addEventListener('click', () => {
+    pill.style.transition = 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+    pill.style.transform = 'scale(1.12) rotate(3deg)';
+    setTimeout(() => {
+      pill.style.transform = '';
+    }, 280);
+    spawnPopBubble(pill, `✦ ${pill.textContent?.trim()}!`, '#ffe900', '#141414');
+  });
+});
+
+const CREDENTIAL_POPS = [
+  '💼 2+ yrs experience · 50+ client sites!',
+  '🎓 MCA (GTU) & BCA Graduate!',
+  '🌐 Fluent in English, Gujarati & Hindi!',
+];
+document.querySelectorAll<HTMLElement>('.tactile-card').forEach((card, idx) => {
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    card.style.transform = 'translateY(3px) scale(0.985)';
+    setTimeout(() => {
+      card.style.transform = '';
+    }, 240);
+    spawnPopBubble(card, CREDENTIAL_POPS[idx % CREDENTIAL_POPS.length], '#00f5ff', '#141414');
+  });
+});
+
+document.querySelectorAll<HTMLElement>('#proof article').forEach((card, idx) => {
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a, button')) return;
+    card.style.transform = 'translateY(3px) scale(0.988)';
+    setTimeout(() => {
+      card.style.transform = '';
+    }, 240);
+    spawnPopBubble(
+      card,
+      idx === 0 ? '📊 Real Google Search Console metrics!' : '⚡ Verified 97–100 PageSpeed score!',
+      '#aadf37',
+      '#141414'
+    );
+  });
 });
 
 // Clickable Bio Inline Pills
@@ -337,20 +436,36 @@ document.querySelectorAll<HTMLElement>('.tz-card').forEach((card) => {
 });
 
 const heroFlankItems = Array.from(document.querySelectorAll<HTMLElement>('.hero-flank-item'));
+let pointerNX = 0;
+let pointerNY = 0;
+let hasPointerMoved = false;
+
+function updateHeroParallax(): void {
+  const scrollFactor = Math.min(1.5, window.scrollY / Math.max(420, window.innerHeight));
+  heroFlankItems.forEach((el) => {
+    const depth = Number(el.dataset.parallax || '12');
+    const mx = hasPointerMoved ? pointerNX * depth : 0;
+    const my = hasPointerMoved ? pointerNY * depth * 0.8 : 0;
+    const sy = -scrollFactor * depth * 1.9;
+    el.style.translate = `${Math.round(mx)}px ${Math.round(my + sy)}px`;
+  });
+  if (heroChai) {
+    const mx = hasPointerMoved ? -pointerNX * 14 : 0;
+    const my = hasPointerMoved ? -pointerNY * 10 : 0;
+    const sy = -scrollFactor * 20;
+    heroChai.style.translate = `${Math.round(mx)}px ${Math.round(my + sy)}px`;
+  }
+}
+
 if (window.matchMedia('(pointer: fine)').matches && portraitCard) {
   window.addEventListener(
     'pointermove',
     (e) => {
-      const nx = e.clientX / window.innerWidth - 0.5;
-      const ny = e.clientY / window.innerHeight - 0.5;
-      portraitCard.style.transform = `rotateY(${nx * 9}deg) rotateX(${-ny * 7}deg)`;
-      if (heroChai) {
-        heroChai.style.transform = `translate(${-nx * 14}px, ${-ny * 10}px) rotate(${nx * 8}deg)`;
-      }
-      heroFlankItems.forEach((el) => {
-        const depth = Number(el.dataset.parallax || '12');
-        el.style.translate = `${Math.round(nx * depth)}px ${Math.round(ny * depth * 0.8)}px`;
-      });
+      pointerNX = e.clientX / window.innerWidth - 0.5;
+      pointerNY = e.clientY / window.innerHeight - 0.5;
+      hasPointerMoved = true;
+      portraitCard.style.transform = `rotateY(${pointerNX * 9}deg) rotateX(${-pointerNY * 7}deg)`;
+      updateHeroParallax();
     },
     { passive: true }
   );
@@ -495,6 +610,8 @@ function getSectionProgress(el: HTMLElement): number {
 const sectionIds = ['about', 'process', 'craft', 'work', 'play'];
 
 function onScrollUpdate(): void {
+  updateHeroParallax();
+
   // Bio lines light up reliably as each line enters the viewport
   bioLines.forEach((line) => {
     const r = line.getBoundingClientRect();
@@ -679,6 +796,8 @@ function tickHold(): void {
     holdBtn.classList.remove('is-dark');
     holdBtn.classList.add('is-ok');
     playSuccess();
+    spawnConfettiBurst(holdBtn, 14);
+    spawnPopBubble(holdBtn, '🚀 Boom — Your Site Is Live!', '#aadf37', '#141414');
     holdLabel.textContent = 'Launched Live ✓';
     holdStatus.textContent = 'ready for visitors!';
     setTimeout(() => {
@@ -701,6 +820,40 @@ holdBtn.addEventListener('pointerdown', () => {
 holdBtn.addEventListener('pointerup', resetHold);
 holdBtn.addEventListener('pointerleave', resetHold);
 
+// ===== SCROLL-TRIGGERED POP REVEALS =====
+const revealObserver =
+  'IntersectionObserver' in window
+    ? new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              revealObserver?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
+      )
+    : null;
+
+function initScrollReveals(): void {
+  const targets = document.querySelectorAll<HTMLElement>(
+    '#craft .grid > div, .tactile-card, #work-grid .work-card, #proof .deco-pop-btn, #proof article, .tz-card, #knoll-stage, .mascot-drawer'
+  );
+  targets.forEach((el, idx) => {
+    if (el.dataset.revealReady) return;
+    el.dataset.revealReady = '1';
+    el.classList.add('scroll-pop');
+    el.style.setProperty('--pop-delay', `${(idx % 4) * 70}ms`);
+    const rect = el.getBoundingClientRect();
+    if (!revealObserver || rect.top < window.innerHeight * 0.94) {
+      el.classList.add('is-in');
+    } else {
+      revealObserver.observe(el);
+    }
+  });
+}
+
 // ===== SELECTED WORK GRID =====
 const workGrid = document.getElementById('work-grid')!;
 const toggleProjectsBtn = document.getElementById('toggle-all-projects')!;
@@ -711,7 +864,7 @@ function renderProjects(): void {
   workGrid.innerHTML = list
     .map(
       (p) => `
-    <article class="group rounded-2xl bg-white border-2 border-[#141414] overflow-hidden shadow-[0_6px_0_#141414] hover:-translate-y-1.5 hover:shadow-[0_10px_0_#141414] transition-all duration-300 flex flex-col">
+    <article data-project-title="${p.title.replace(/"/g, '&quot;')}" class="work-card group rounded-2xl bg-white border-2 border-[#141414] overflow-hidden shadow-[0_6px_0_#141414] hover:shadow-[0_10px_0_#141414] flex flex-col cursor-pointer">
       <div class="aspect-[16/10] w-full overflow-hidden border-b-2 border-[#141414] relative" style="background:${p.accent}">
         <img src="${p.image}" alt="${p.title}" loading="lazy" width="512" height="320" class="w-full h-full ${p.image.includes('projects-3d') ? 'object-cover' : 'object-contain'} group-hover:scale-105 transition-transform duration-500" />
         <span class="absolute top-2.5 left-2.5 font-mono-code text-[10px] font-bold bg-white text-[#141414] border-2 border-[#141414] px-2 py-0.5 rounded-full">${p.index}</span>
@@ -740,7 +893,32 @@ function renderProjects(): void {
     )
     .join('');
 
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  workGrid.querySelectorAll<HTMLElement>('.work-card').forEach((card) => {
+    const title = card.dataset.projectTitle || 'Project';
+    if (finePointer) {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const rx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ry = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(850px) rotateX(${(-ry * 6).toFixed(2)}deg) rotateY(${(rx * 6).toFixed(2)}deg) translateY(-6px)`;
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.transform = '';
+      });
+    }
+    card.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a, button')) return;
+      card.style.transform = 'scale(0.97) rotate(-1deg)';
+      setTimeout(() => {
+        card.style.transform = '';
+      }, 250);
+      spawnPopBubble(card, `🚀 ${title}`, '#ffe900', '#141414');
+    });
+  });
+
   toggleProjectsBtn.textContent = showAllProjects ? 'Show top 6 featured' : `Show all ${PROJECTS.length} projects`;
+  initScrollReveals();
 }
 
 toggleProjectsBtn.addEventListener('click', () => {
@@ -749,6 +927,7 @@ toggleProjectsBtn.addEventListener('click', () => {
   renderProjects();
 });
 renderProjects();
+initScrollReveals();
 
 // ===== UNIFIED INTERACTIVE PLAYGROUND (12 REAL BRAND LOGOS + 8 3D OBJECTS IN ARTFUL ZERO-OVERLAP MESS!) =====
 const knollStage = document.getElementById('knoll-stage')!;
@@ -832,7 +1011,10 @@ while (gi < graphicItems.length || ti < toolItems.length) {
   if (ti < toolItems.length) mixedKnollItems.push(toolItems[ti++]);
 }
 knollStage.innerHTML = '';
-mixedKnollItems.forEach((el) => knollStage.appendChild(el));
+mixedKnollItems.forEach((el, idx) => {
+  el.style.setProperty('--bob-del', `${-((idx % 7) * 0.65).toFixed(2)}s`);
+  knollStage.appendChild(el);
+});
 
 // Deterministic organic offsets & playful tilts so it looks naturally scattered ("mess")
 // while mathematically guaranteeing ZERO overlap and 100% visibility at every viewport width!

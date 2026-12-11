@@ -370,12 +370,122 @@ body.bg-tint {
   100% { transform: translateY(-12px); }
 }
 
+@keyframes stageBreathe {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@keyframes floatBob {
+  0% { transform: translateY(0px) rotate(var(--bob-r, -2deg)); }
+  50% { transform: translateY(var(--bob-y, -11px)) rotate(var(--bob-r2, 3deg)); }
+  100% { transform: translateY(0px) rotate(var(--bob-r, -2deg)); }
+}
+
+@keyframes floatWaveSlow {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
 /* Portrait Stage + Interactive 3D Objects */
 .hero-stage {
   position: relative;
   width: min(310px, 80vw);
   margin: 34px auto 0;
   perspective: 900px;
+  animation: stageBreathe 4.8s ease-in-out infinite;
+}
+
+.ambient-bob {
+  animation: floatBob var(--bob-dur, 4.2s) ease-in-out var(--bob-del, 0s) infinite;
+  will-change: transform;
+}
+
+.hero-flank-item {
+  animation: floatBob var(--bob-dur, 4.4s) ease-in-out var(--bob-del, 0s) infinite;
+  transition: scale 0.3s var(--spring);
+  will-change: transform, translate;
+}
+
+.hero-flank-item:hover {
+  scale: 1.09;
+}
+
+.hero-flank-item:nth-child(1) { --bob-dur: 3.9s; --bob-del: -0.4s; --bob-y: -14px; --bob-r: -2.5deg; --bob-r2: 3.5deg; }
+.hero-flank-item:nth-child(2) { --bob-dur: 4.8s; --bob-del: -1.6s; --bob-y: -10px; --bob-r: -1.5deg; --bob-r2: 2deg; }
+.hero-flank-item:nth-child(3) { --bob-dur: 4.2s; --bob-del: -2.5s; --bob-y: -12px; --bob-r: 2deg; --bob-r2: -3deg; }
+
+#keycap-hit img {
+  animation: floatBob 3.6s ease-in-out -0.8s infinite;
+}
+
+#hero-chai img {
+  animation: floatBob 4.1s ease-in-out -1.5s infinite;
+}
+
+#wave-bubble {
+  animation: floatWaveSlow 4.5s ease-in-out -0.6s infinite;
+}
+
+#mascot-hit img,
+.deco-pop-btn img,
+#footer-keycap-btn img,
+.knoll-item > img,
+.knoll-item .app-tile {
+  animation: floatBob 4.4s ease-in-out var(--bob-del, -0.5s) infinite;
+}
+
+.knoll-item.is-dragging > img,
+.knoll-item.is-dragging .app-tile {
+  animation-play-state: paused;
+}
+
+/* Scroll-Triggered Tactile Spring Reveal */
+.scroll-pop {
+  opacity: 0;
+  transform: translateY(26px) scale(0.96);
+  transition: opacity 0.55s var(--ease), transform 0.65s var(--spring);
+  transition-delay: var(--pop-delay, 0ms);
+}
+
+.scroll-pop.is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Project Card 3D Hover Polish */
+.work-card {
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+/* Click Burst Confetti Particle */
+.sz-confetti {
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  border: 1.5px solid var(--ink);
+  transition: transform 0.72s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.65s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage,
+  .ambient-bob,
+  .hero-flank-item,
+  #keycap-hit img,
+  #hero-chai img,
+  #wave-bubble,
+  #mascot-hit img,
+  .deco-pop-btn img,
+  #footer-keycap-btn img,
+  .knoll-item > img,
+  .knoll-item .app-tile,
+  .glyph-tok {
+    animation: none !important;
+  }
+  .scroll-pop {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .portrait-card {
