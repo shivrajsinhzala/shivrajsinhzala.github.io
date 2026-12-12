@@ -3,18 +3,32 @@ import { PROJECTS } from './data/portfolio';
 import { TOOLS } from './data/tools';
 import { isSoundMuted, playClick, playDrop, playKeycap, playPickup, playPop, playSuccess, toggleSoundMute } from './sound';
 
-// ===== SMOOTH SCROLL =====
-const lenis = new Lenis({
-  duration: 1.0,
-  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  touchMultiplier: 1.4,
-});
+// ===== SMOOTH SCROLL (skipped for people who ask for reduced motion) =====
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis: Lenis | null = reduceMotion
+  ? null
+  : new Lenis({
+      duration: 1.0,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      touchMultiplier: 1.4,
+    });
 
-function raf(time: number): void {
-  lenis.raf(time);
+if (lenis) {
+  const raf = (time: number): void => {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  };
   requestAnimationFrame(raf);
 }
-requestAnimationFrame(raf);
+
+function scrollToTarget(target: HTMLElement | number, offset = 0, duration = 1.0): void {
+  if (lenis) {
+    lenis.scrollTo(target, { offset, duration });
+    return;
+  }
+  const y = typeof target === 'number' ? target : target.getBoundingClientRect().top + window.scrollY + offset;
+  window.scrollTo({ top: y });
+}
 
 // ===== FLOATING NAV & SLIDING HIGHLIGHT =====
 const navCenter = document.getElementById('nav-center');
@@ -64,7 +78,7 @@ navLinks.forEach((link) => {
     if (href && href.startsWith('#')) {
       e.preventDefault();
       const target = document.querySelector(href);
-      if (target) lenis.scrollTo(target as HTMLElement, { offset: -20, duration: 1.0 });
+      if (target) scrollToTarget(target as HTMLElement, -20, 1.0);
       moveNavHighlight(link);
     }
   });
@@ -441,6 +455,7 @@ let pointerNY = 0;
 let hasPointerMoved = false;
 
 function updateHeroParallax(): void {
+  if (reduceMotion) return;
   const scrollFactor = Math.min(1.5, window.scrollY / Math.max(420, window.innerHeight));
   heroFlankItems.forEach((el) => {
     const depth = Number(el.dataset.parallax || '12');
@@ -457,15 +472,23 @@ function updateHeroParallax(): void {
   }
 }
 
-if (window.matchMedia('(pointer: fine)').matches && portraitCard) {
+if (!reduceMotion && window.matchMedia('(pointer: fine)').matches && portraitCard) {
+  let pointerFrame = 0;
   window.addEventListener(
     'pointermove',
     (e) => {
       pointerNX = e.clientX / window.innerWidth - 0.5;
       pointerNY = e.clientY / window.innerHeight - 0.5;
       hasPointerMoved = true;
-      portraitCard.style.transform = `rotateY(${pointerNX * 9}deg) rotateX(${-pointerNY * 7}deg)`;
-      updateHeroParallax();
+      if (pointerFrame) return;
+      pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        // Only tilt while the hero is on screen; no point animating it off screen
+        if (window.scrollY < window.innerHeight * 1.2) {
+          portraitCard.style.transform = `rotateY(${pointerNX * 9}deg) rotateX(${-pointerNY * 7}deg)`;
+          updateHeroParallax();
+        }
+      });
     },
     { passive: true }
   );
@@ -580,7 +603,7 @@ processSteps.forEach((btn) => {
       const rect = processRunway.getBoundingClientRect();
       const runwayTop = window.scrollY + rect.top;
       const maxOffset = Math.max(1, processRunway.offsetHeight - window.innerHeight);
-      lenis.scrollTo(runwayTop + (s / 4.2) * maxOffset, { duration: 0.7 });
+      scrollToTarget(runwayTop + (s / 4.2) * maxOffset, 0, 0.7);
     }
   });
 });
@@ -649,8 +672,19 @@ function onScrollUpdate(): void {
   }
 }
 
-lenis.on('scroll', onScrollUpdate);
-window.addEventListener('scroll', onScrollUpdate, { passive: true });
+let scrollFrame = 0;
+window.addEventListener(
+  'scroll',
+  () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      onScrollUpdate();
+    });
+  },
+  { passive: true }
+);
+window.addEventListener('resize', onScrollUpdate);
 applyProcessStep(0);
 onScrollUpdate();
 
@@ -812,12 +846,15 @@ function tickHold(): void {
 }
 
 holdBtn.addEventListener('pointerdown', () => {
+  cancelAnimationFrame(holdRaf);
   holdStart = performance.now();
   holdStatus.textContent = 'launching…';
   holdRaf = requestAnimationFrame(tickHold);
 });
 holdBtn.addEventListener('pointerup', resetHold);
 holdBtn.addEventListener('pointerleave', resetHold);
+holdBtn.addEventListener('pointercancel', resetHold);
+holdBtn.addEventListener('contextmenu', (e) => e.preventDefault());
 
 // ===== SCROLL-TRIGGERED BI-DIRECTIONAL POP REVEALS =====
 const revealObserver =
@@ -908,6 +945,12 @@ function renderProjects(): void {
     }
     card.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('a, button')) return;
+      const primary = card.querySelector<HTMLAnchorElement>('a[href]');
+      if (primary && primary.getAttribute('href') !== '#contact') {
+        playClick();
+        window.open(primary.href, '_blank', 'noopener');
+        return;
+      }
       card.style.transform = 'scale(0.97) rotate(-1deg)';
       setTimeout(() => {
         card.style.transform = '';
@@ -917,6 +960,8 @@ function renderProjects(): void {
   });
 
   toggleProjectsBtn.textContent = showAllProjects ? 'Show top 6 featured' : `Show all ${PROJECTS.length} projects`;
+  const countEl = document.getElementById('project-count');
+  if (countEl) countEl.textContent = String(PROJECTS.length);
   initScrollReveals();
 }
 
@@ -924,6 +969,10 @@ toggleProjectsBtn.addEventListener('click', () => {
   playClick();
   showAllProjects = !showAllProjects;
   renderProjects();
+  if (!showAllProjects) {
+    const work = document.getElementById('work');
+    if (work && work.getBoundingClientRect().top < 0) scrollToTarget(work, -20, 0.8);
+  }
 });
 renderProjects();
 initScrollReveals();
@@ -1165,4 +1214,17 @@ if (szCursor && szCursorPill && window.matchMedia('(pointer: fine) and (hover: h
   document.addEventListener('mouseenter', () => {
     if (cursorReady) szCursor.classList.add('is-visible');
   });
+}
+
+// ===== KEEP THE FLOATING SOUND BUTTON OFF THE HERO BUTTONS ON PHONES =====
+const heroCtas = document.getElementById('hero-ctas');
+if (soundBtn && heroCtas && 'IntersectionObserver' in window) {
+  const narrow = window.matchMedia('(max-width: 639px)');
+  let ctasVisible = false;
+  const sync = () => soundBtn.classList.toggle('is-tucked', narrow.matches && ctasVisible);
+  new IntersectionObserver((entries) => {
+    ctasVisible = entries.some((e) => e.isIntersecting);
+    sync();
+  }).observe(heroCtas);
+  narrow.addEventListener('change', sync);
 }

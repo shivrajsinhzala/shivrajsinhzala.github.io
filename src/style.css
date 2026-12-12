@@ -455,7 +455,7 @@ body.bg-tint {
 /* Project Card 3D Hover Polish */
 .work-card {
   transform-style: preserve-3d;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  transition: opacity 0.55s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
 /* Click Burst Confetti Particle */
@@ -901,4 +901,35 @@ body.bg-tint {
     opacity: 1;
     transform: scale(1) translateY(0);
   }
+}
+
+/* Short desktop screens (e.g. 1366x650 laptops): keep the pinned process demo fully on screen */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .process-pin {
+    padding: 70px 0 16px;
+  }
+  .process-pin #process-spin-keycap {
+    display: none;
+  }
+  .process-pin h2 {
+    font-size: 36px;
+  }
+  .process-pin .mb-5,
+  .process-pin .sm\:mb-7,
+  .process-pin #process-steps {
+    margin-bottom: 0.75rem;
+  }
+}
+
+/* Floating sound button steps aside while the hero buttons are on screen (phones) */
+#sound-toggle-btn {
+  transition: opacity 0.25s var(--ease), transform 0.2s var(--ease);
+}
+#sound-toggle-btn.is-tucked {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#hold-ship-btn {
+  touch-action: none;
 }
