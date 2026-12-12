@@ -212,12 +212,16 @@ waveBubble?.addEventListener('click', () => {
 // ===== FLOATING POP BUBBLE HELPER (FOR ALL CLICKABLE DECORATIONS!) =====
 function spawnPopBubble(anchor: HTMLElement, text: string, bg = '#ffe900', fg = '#141414'): void {
   playPop();
+  // Placed in page coordinates (not fixed to the screen) so it scrolls away with the item
   const rect = anchor.getBoundingClientRect();
   const b = document.createElement('div');
   b.textContent = text;
-  b.style.position = 'fixed';
-  b.style.left = `${Math.max(16, Math.min(window.innerWidth - 220, rect.left + rect.width / 2))}px`;
-  b.style.top = `${Math.max(60, rect.top - 10)}px`;
+  b.style.position = 'absolute';
+  b.style.left = '0px';
+  b.style.top = `${window.scrollY + Math.max(60, rect.top - 10)}px`;
+  b.style.maxWidth = 'min(340px, calc(100vw - 24px))';
+  b.style.textAlign = 'center';
+  b.style.lineHeight = '1.35';
   b.style.transform = 'translate(-50%, 0) scale(0.85)';
   b.style.background = bg;
   b.style.color = fg;
@@ -228,11 +232,16 @@ function spawnPopBubble(anchor: HTMLElement, text: string, bg = '#ffe900', fg = 
   b.style.fontFamily = 'var(--mono)';
   b.style.fontSize = '11px';
   b.style.fontWeight = '700';
-  b.style.whiteSpace = 'nowrap';
+  b.style.whiteSpace = 'normal';
+  b.style.width = 'max-content';
   b.style.zIndex = '9999';
   b.style.pointerEvents = 'none';
   b.style.transition = 'transform 0.55s cubic-bezier(.3,1.5,.5,1), opacity 0.45s ease';
   document.body.appendChild(b);
+  // Keep the whole pill on screen horizontally
+  const half = b.offsetWidth / 2;
+  const centre = Math.max(12 + half, Math.min(document.documentElement.clientWidth - 12 - half, rect.left + rect.width / 2));
+  b.style.left = `${window.scrollX + centre}px`;
 
   requestAnimationFrame(() => {
     b.style.transform = 'translate(-50%, -28px) scale(1)';
@@ -250,8 +259,8 @@ const CONFETTI_COLORS = ['#ffe900', '#00f5ff', '#aadf37', '#e00062', '#1f3dff', 
 function spawnConfettiBurst(anchor: HTMLElement, count = 8): void {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const rect = anchor.getBoundingClientRect();
-  const cx = Math.min(window.innerWidth - 20, Math.max(20, rect.left + rect.width / 2));
-  const cy = Math.min(window.innerHeight - 20, Math.max(20, rect.top + rect.height / 2));
+  const cx = window.scrollX + Math.min(window.innerWidth - 20, Math.max(20, rect.left + rect.width / 2));
+  const cy = window.scrollY + Math.min(window.innerHeight - 20, Math.max(20, rect.top + rect.height / 2));
 
   for (let i = 0; i < count; i++) {
     const piece = document.createElement('div');
@@ -982,27 +991,66 @@ const knollStage = document.getElementById('knoll-stage')!;
 
 let knollZ = 10;
 
+// Mouse/pen: drag straight away. Touch: a quick swipe scrolls the page as normal;
+// press and hold ~0.2s to pick an item up, then drag it. A short tap shows its note.
+const HOLD_TO_DRAG_MS = 220;
+
 function bindDraggable(item: HTMLElement, onTap?: () => void): void {
-  let dragging = false;
+  let pressed = false; // finger/mouse is down on this item
+  let dragging = false; // item is picked up and follows the pointer
   let moved = 0;
+  let startX = 0;
+  let startY = 0;
   let offsetX = 0;
   let offsetY = 0;
+  let holdTimer = 0;
+  let pointerId = 0;
 
-  item.addEventListener('pointerdown', (e) => {
+  const pickUp = () => {
     dragging = true;
-    moved = 0;
     playPickup();
     knollZ += 1;
     item.style.zIndex = String(knollZ);
     item.classList.add('is-dragging');
-    item.setPointerCapture(e.pointerId);
+    try {
+      item.setPointerCapture(pointerId);
+    } catch {
+      // pointer already gone
+    }
+    const ua = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    if (navigator.vibrate && (!ua || ua.hasBeenActive)) navigator.vibrate(12);
+  };
+
+  item.addEventListener('pointerdown', (e) => {
+    pressed = true;
+    dragging = false;
+    moved = 0;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startY = e.clientY;
     const rect = item.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
     offsetY = e.clientY - rect.top;
+    clearTimeout(holdTimer);
+    if (e.pointerType === 'touch') {
+      holdTimer = window.setTimeout(() => {
+        if (pressed) pickUp();
+      }, HOLD_TO_DRAG_MS);
+    } else {
+      pickUp();
+    }
   });
 
   item.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
+    if (!pressed) return;
+    if (!dragging) {
+      // Finger moved before the hold finished: it's a scroll, not a pick-up
+      if (Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) > 10) {
+        pressed = false;
+        clearTimeout(holdTimer);
+      }
+      return;
+    }
     moved += Math.abs(e.movementX) + Math.abs(e.movementY);
     const stageRect = knollStage.getBoundingClientRect();
     const x = Math.max(0, Math.min(stageRect.width - item.offsetWidth, e.clientX - stageRect.left - offsetX));
@@ -1011,12 +1059,26 @@ function bindDraggable(item: HTMLElement, onTap?: () => void): void {
     item.style.top = `${y}px`;
   });
 
-  const endDrag = () => {
-    if (!dragging) return;
+  // Once an item is picked up by touch, stop the page from scrolling under the finger
+  item.addEventListener(
+    'touchmove',
+    (e) => {
+      if (dragging) e.preventDefault();
+    },
+    { passive: false }
+  );
+  item.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  const endDrag = (e: PointerEvent) => {
+    clearTimeout(holdTimer);
+    const wasPressed = pressed;
+    const wasDragging = dragging;
+    pressed = false;
     dragging = false;
     item.classList.remove('is-dragging');
-    if (moved < 8 && onTap) onTap();
-    else if (moved >= 8) playDrop();
+    if (e.type === 'pointercancel') return;
+    if (wasDragging && moved >= 8) playDrop();
+    else if (wasPressed && moved < 8 && onTap) onTap();
   };
   item.addEventListener('pointerup', endDrag);
   item.addEventListener('pointercancel', endDrag);

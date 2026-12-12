@@ -460,7 +460,7 @@ body.bg-tint {
 
 /* Click Burst Confetti Particle */
 .sz-confetti {
-  position: fixed;
+  position: absolute;
   pointer-events: none;
   z-index: 99998;
   border: 1.5px solid var(--ink);
@@ -731,7 +731,9 @@ body.bg-tint {
   border-radius: 28px;
   overflow: hidden;
   user-select: none;
-  touch-action: none;
+  /* Let vertical swipes scroll the page; items are picked up with press-and-hold on touch */
+  touch-action: pan-y;
+  -webkit-touch-callout: none;
 }
 
 @media (min-width: 640px) {
@@ -747,7 +749,13 @@ body.bg-tint {
   will-change: left, top, transform;
 }
 
+.knoll-item {
+  touch-action: pan-y;
+  -webkit-user-drag: none;
+}
+
 .knoll-item.is-dragging {
+  touch-action: none;
   cursor: grabbing;
   transition: none;
   z-index: 40;
