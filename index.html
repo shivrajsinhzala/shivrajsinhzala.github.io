@@ -50,7 +50,7 @@
           "@id": "https://shivrajsinh.in/#person",
           "name": "Shivrajsinh Zala",
           "url": "https://shivrajsinh.in/",
-          "image": "https://shivrajsinh.in/assets/images/shivrajsinh-zala-frontend-developer-rajkot.webp",
+          "image": "https://shivrajsinh.in/assets/images/shivrajsinh-zala-frontend-developer-rajkot.webp?v=2",
           "jobTitle": "Frontend Developer",
           "worksFor": {
             "@type": "Organization",
@@ -104,12 +104,14 @@
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
+    <link rel="ard" href="/.well-known/ard.json" type="application/json" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Reenie+Beanie&display=swap"
-      rel="stylesheet"
-    />
+    <!-- Web fonts load without blocking the first paint -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Reenie+Beanie&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Reenie+Beanie&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=Reenie+Beanie&display=swap" /></noscript>
     <link rel="stylesheet" href="/src/style.css" />
     <!-- Google Analytics 4: production host only -->
     <script>
@@ -136,9 +138,9 @@
           href="#top"
           class="nav-brand-pill sticker-pill inline-flex items-center gap-2 px-3.5 py-2 text-[#141414] no-underline min-h-[44px]"
           style="transform: rotate(-3deg)"
-          aria-label="Shivrajsinh Zala Home"
+          aria-label="SZ, Shivrajsinh Zala home"
         >
-          <img src="/assets/3d/keycap.webp?v=3" alt="" width="24" height="24" class="w-6 h-6 object-contain" />
+          <img src="/assets/3d/keycap.webp?v=4" alt="" width="24" height="24" class="w-6 h-6 object-contain" />
           <span class="font-display font-bold text-base tracking-tight">SZ</span>
         </a>
       </div>
@@ -151,6 +153,9 @@
         <a href="#craft" class="nav-link" data-nav="craft">Skills</a>
         <a href="#work" class="nav-link" data-nav="work">Projects</a>
         <a href="#play" class="nav-link" data-nav="play">Fun</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <a href="/resume" class="nav-link nav-page">Resume</a>
+        <a href="/contact" class="nav-link nav-page">Contact</a>
       </nav>
 
       <!-- Right: Copy Email + Mobile Menu Button -->
@@ -159,11 +164,11 @@
           class="email-pill-wrap sticker-pill inline-flex items-center gap-2 pl-3 pr-1.5 py-1.5 min-h-[44px]"
           style="transform: rotate(3deg)"
         >
-          <span class="hidden md:inline font-mono-code text-xs text-[#444440]">hello@shivrajsinh.in</span>
+          <span class="hidden xl:inline font-mono-code text-xs text-[#444440]">hello@shivrajsinh.in</span>
           <button
             id="copy-email-btn"
             class="btn-3d px-3.5 py-1.5 text-xs min-h-[34px]"
-            aria-label="Copy hello@shivrajsinh.in"
+            aria-label="Copy email hello@shivrajsinh.in"
           >
             <span class="hidden md:inline" id="copy-label-desk">Copy</span>
             <span class="md:hidden" id="copy-label-mob">Copy email</span>
@@ -216,7 +221,6 @@
            ========================================================= -->
       <section class="hero-section" id="hero-section">
         <!-- Ambient Floating Words -->
-        <div class="glyph-cloud" id="glyph-cloud" aria-hidden="true"></div>
 
         <!-- DESKTOP HERO LEFT FLANK DECORATIONS (hidden < 1280px so mobile/tablet stays clean!) -->
         <div class="hidden xl:block pointer-events-none absolute inset-y-0 left-0 w-[26%] max-w-[360px] z-10">
@@ -228,7 +232,7 @@
             aria-label="3D Launch Rocket"
             class="hero-flank-item deco-pop-btn pointer-events-auto absolute top-[18%] left-[18%] w-24 bg-transparent border-0 p-0 -rotate-12 cursor-pointer drop-shadow-[0_14px_18px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:scale-115"
           >
-            <img src="/assets/3d/rocket.webp?v=1" alt="3D Launch Rocket" width="96" height="102" class="w-full h-auto object-contain pointer-events-none" />
+            <img src="/assets/3d/rocket.webp?v=2" alt="3D Launch Rocket" width="96" height="102" class="w-full h-auto object-contain pointer-events-none" />
           </button>
 
           <!-- Floating Tactile Stat Sticker (Mid-Left) -->
@@ -251,7 +255,7 @@
             aria-label="3D Pointer Cursor"
             class="hero-flank-item deco-pop-btn pointer-events-auto absolute bottom-[14%] left-[24%] w-20 bg-transparent border-0 p-0 rotate-12 cursor-pointer drop-shadow-[0_12px_16px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:scale-115"
           >
-            <img src="/assets/3d/cursor.webp?v=1" alt="3D Pointer Cursor" width="80" height="90" class="w-full h-auto object-contain pointer-events-none" />
+            <img src="/assets/3d/cursor.webp?v=2" alt="3D Pointer Cursor" width="80" height="90" class="w-full h-auto object-contain pointer-events-none" />
           </button>
         </div>
 
@@ -265,7 +269,7 @@
             aria-label="3D Speed Bolt"
             class="hero-flank-item deco-pop-btn pointer-events-auto absolute top-[18%] right-[20%] w-20 bg-transparent border-0 p-0 rotate-12 cursor-pointer drop-shadow-[0_14px_18px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:scale-115"
           >
-            <img src="/assets/3d/bolt.webp?v=1" alt="3D Speed Bolt" width="80" height="114" class="w-full h-auto object-contain pointer-events-none" />
+            <img src="/assets/3d/bolt.webp?v=2" alt="3D Speed Bolt" width="80" height="114" class="w-full h-auto object-contain pointer-events-none" />
           </button>
 
           <!-- Floating Verified Google Proof Sticker (Mid-Right -> links to #proof!) -->
@@ -290,7 +294,7 @@
             aria-label="3D Color Swatch Fan"
             class="hero-flank-item deco-pop-btn pointer-events-auto absolute bottom-[13%] right-[20%] w-24 bg-transparent border-0 p-0 -rotate-12 cursor-pointer drop-shadow-[0_12px_16px_rgba(0,0,0,0.2)] transition-transform duration-300 hover:scale-115"
           >
-            <img src="/assets/3d/palette.webp?v=1" alt="3D Color Swatch Fan" width="96" height="82" class="w-full h-auto object-contain pointer-events-none" />
+            <img src="/assets/3d/palette.webp?v=2" alt="3D Color Swatch Fan" width="96" height="82" class="w-full h-auto object-contain pointer-events-none" />
           </button>
         </div>
 
@@ -325,13 +329,13 @@
             title="Press the 3D keycap"
             aria-label="Press the 3D yellow keycap"
           >
-            <img src="/assets/3d/keycap.webp?v=3" alt="3D yellow keycap" width="82" height="82" class="w-full h-full object-contain" />
+            <img src="/assets/3d/keycap.webp?v=4" alt="3D yellow keycap" width="82" height="82" class="w-full h-full object-contain" />
           </button>
 
           <!-- Portrait Card (Clickable!) -->
           <div class="portrait-card cursor-pointer relative" id="portrait-card" title="Click me!">
             <img
-              src="/assets/images/shivrajsinh-zala-frontend-developer-rajkot.webp"
+              src="/assets/images/shivrajsinh-zala-frontend-developer-rajkot.webp?v=2"
               alt="Shivrajsinh Zala, Frontend Developer from Rajkot"
               width="400"
               height="430"
@@ -350,7 +354,7 @@
             class="wave-bubble sticker-pill absolute right-1 sm:-right-24 bottom-3 sm:bottom-8 z-20 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold text-[#141414] cursor-pointer"
             style="transform: rotate(4deg)"
           >
-            <img src="/assets/3d/hand.webp?v=3" alt="" width="26" height="26" class="wave-hand" />
+            <img src="/assets/3d/hand.webp?v=4" alt="" width="26" height="26" class="wave-hand" />
             <span id="wave-text">Hi, I'm Shivraj</span>
           </button>
 
@@ -362,7 +366,7 @@
             aria-label="Click the 3D coffee cup"
             class="hidden sm:block absolute -left-20 -bottom-5 w-20 h-20 bg-transparent border-0 p-0 cursor-pointer drop-shadow-[0_10px_14px_rgba(0,0,0,0.18)] transition-transform duration-300 hover:scale-110"
           >
-            <img src="/assets/3d/coffee.webp?v=1" alt="3D espresso coffee cup" width="84" height="75" class="w-full h-full object-contain pointer-events-none" />
+            <img src="/assets/3d/coffee.webp?v=2" alt="3D espresso coffee cup" width="84" height="75" class="w-full h-full object-contain pointer-events-none" />
           </button>
         </div>
 
@@ -426,7 +430,7 @@
                 aria-label="Spin keycap and advance process step"
                 class="w-12 h-12 sm:w-14 sm:h-14 bg-transparent border-0 p-0 mb-3 cursor-pointer drop-shadow-[0_8px_10px_rgba(0,0,0,0.16)] transition-transform hover:scale-110"
               >
-                <img src="/assets/3d/keycap.webp?v=3" alt="" width="52" height="52" class="w-full h-full object-contain pointer-events-none" />
+                <img src="/assets/3d/keycap.webp?v=4" alt="" width="52" height="52" class="w-full h-full object-contain pointer-events-none" />
               </button>
               <h2 class="font-display text-[30px] sm:text-[46px] font-bold leading-[1.03] tracking-[-0.02em] text-[#141414]">
                 Simple process, zero headaches:<br />
@@ -738,7 +742,7 @@
                 aria-label="3D Chess Knight"
                 class="deco-pop-btn w-12 sm:w-14 bg-transparent border-0 p-0 absolute -top-6 right-4 rotate-6 cursor-pointer drop-shadow-[0_8px_10px_rgba(0,0,0,0.22)] transition-transform hover:scale-115 hover:-rotate-6"
               >
-                <img src="/assets/3d/chess.webp?v=4" alt="3D Chess Knight" width="56" height="82" loading="lazy" class="w-full h-auto object-contain pointer-events-none" />
+                <img src="/assets/3d/chess.webp?v=5" alt="3D Chess Knight" width="56" height="82" loading="lazy" class="w-full h-auto object-contain pointer-events-none" />
               </button>
               <span class="inline-block font-mono-code text-[11px] font-bold bg-[#aadf37] text-[#141414] border-2 border-[#141414] px-2.5 py-0.5 rounded-full mb-3">
                 Languages &amp; Interests
@@ -770,7 +774,7 @@
                 aria-label="3D Designer Sunglasses"
                 class="deco-pop-btn hidden sm:inline-block w-20 bg-transparent border-0 p-0 mb-1 -rotate-6 cursor-pointer drop-shadow-[0_8px_10px_rgba(0,0,0,0.2)] transition-transform hover:scale-115 hover:rotate-6 flex-shrink-0"
               >
-                <img src="/assets/3d/sunglasses.webp?v=4" alt="3D Sunglasses" width="80" height="38" loading="lazy" class="w-full h-auto object-contain pointer-events-none" />
+                <img src="/assets/3d/sunglasses.webp?v=5" alt="3D Sunglasses" width="80" height="38" loading="lazy" class="w-full h-auto object-contain pointer-events-none" />
               </button>
             </div>
             <button id="toggle-all-projects" class="btn-3d is-yellow px-5 py-2.5 text-xs sm:text-sm self-start md:self-auto">
@@ -794,7 +798,7 @@
                   class="w-24 sm:w-28 bg-transparent border-0 p-0 absolute -top-[70px] sm:-top-[82px] right-5 cursor-pointer drop-shadow-[0_10px_14px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-2"
                 >
                   <img
-                    src="/assets/3d/mascot.webp?v=3"
+                    src="/assets/3d/mascot.webp?v=4"
                     alt="Playful 3D cyan mascot"
                     width="112"
                     height="98"
@@ -966,31 +970,31 @@
           <!-- Unified Draggable Playground (All 12 Real Brand Logos + 8 3D Graphic Objects in an Artful, Zero-Overlap Mess!) -->
           <div class="knoll-stage dot-grid" id="knoll-stage">
             <div class="knoll-item" data-note="Rich espresso coffee — my late-night design fuel ☕">
-              <img src="/assets/3d/coffee.webp?v=1" alt="3D Coffee Cup" width="92" height="82" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/coffee.webp?v=2" alt="3D Coffee Cup" width="92" height="82" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Masala Chai — the other half of my daily fuel ☕">
-              <img src="/assets/3d/chai.webp?v=3" alt="Masala Chai" width="92" height="92" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/chai.webp?v=4" alt="Masala Chai" width="92" height="92" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Clean code crafted by hand & heart </>">
-              <img src="/assets/3d/keycap.webp?v=3" alt="Yellow Keycap" width="88" height="88" class="w-20 sm:w-22 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/keycap.webp?v=4" alt="Yellow Keycap" width="88" height="88" class="w-20 sm:w-22 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Beep boop! My friendly studio mascot 🤖">
-              <img src="/assets/3d/mascot.webp?v=3" alt="Cyan Mascot" width="92" height="82" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/mascot.webp?v=4" alt="Cyan Mascot" width="92" height="82" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Always happy to chat about your next website 👋">
-              <img src="/assets/3d/hand.webp?v=3" alt="Waving Hand" width="76" height="90" class="w-16 sm:w-20 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/hand.webp?v=4" alt="Waving Hand" width="76" height="90" class="w-16 sm:w-20 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Chess lover — thinking 3 moves ahead on every layout ♟️">
-              <img src="/assets/3d/chess.webp?v=4" alt="3D Chess Knight" width="76" height="110" class="w-16 sm:w-20 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/chess.webp?v=5" alt="3D Chess Knight" width="76" height="110" class="w-16 sm:w-20 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Deep focus playlists while crafting smooth UI 🎧">
-              <img src="/assets/3d/headphones.webp?v=4" alt="3D Studio Headphones" width="92" height="102" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/headphones.webp?v=5" alt="3D Studio Headphones" width="92" height="102" class="w-20 sm:w-24 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Bold visual taste & crisp details on every pixel 😎">
-              <img src="/assets/3d/sunglasses.webp?v=4" alt="3D Designer Sunglasses" width="104" height="50" class="w-24 sm:w-28 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/sunglasses.webp?v=5" alt="3D Designer Sunglasses" width="104" height="50" class="w-24 sm:w-28 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
             <div class="knoll-item" data-note="Every site tested first on real phones 320px+ 📱">
-              <img src="/assets/3d/phone.webp?v=4" alt="3D Mini Smartphone" width="66" height="112" class="w-14 sm:w-18 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
+              <img src="/assets/3d/phone.webp?v=5" alt="3D Mini Smartphone" width="66" height="112" class="w-14 sm:w-18 h-auto pointer-events-none drop-shadow-[0_10px_12px_rgba(0,0,0,0.18)]" loading="lazy" />
             </div>
           </div>
         </div>
@@ -1098,7 +1102,7 @@
               aria-label="Animate Shivrajsinh wordmark"
               class="w-12 h-12 sm:w-20 sm:h-20 bg-transparent border-0 p-0 absolute -top-6 sm:-top-10 -left-1 sm:-left-3 -rotate-12 cursor-pointer drop-shadow-[0_10px_14px_rgba(0,0,0,0.3)] transition-transform hover:scale-115"
             >
-              <img src="/assets/3d/keycap.webp?v=3" alt="" width="88" height="88" loading="lazy" class="w-full h-full object-contain pointer-events-none" />
+              <img src="/assets/3d/keycap.webp?v=4" alt="" width="88" height="88" loading="lazy" class="w-full h-full object-contain pointer-events-none" />
             </button>
             <div class="mega-wordmark text-white" id="mega-wordmark">Shivrajsinh</div>
           </div>
@@ -1129,7 +1133,7 @@
 
     <!-- Custom Tactile 3D Desktop Cursor (Desktop pointer:fine only) -->
     <div id="sz-cursor" class="sz-cursor" aria-hidden="true">
-      <img src="/assets/3d/custom-cursor.webp?v=1" alt="" width="28" height="36" class="sz-cursor-img" />
+      <img src="/assets/3d/custom-cursor.webp?v=2" alt="" width="28" height="36" class="sz-cursor-img" />
       <span id="sz-cursor-pill" class="sz-cursor-pill"></span>
     </div>
 

@@ -1,0 +1,31 @@
+{
+  "specVersion": "0.91",
+  "entries": [
+    {
+      "identifier": "urn:air:shivrajsinh.in:portfolio:projects",
+      "displayName": "Shivrajsinh Zala projects",
+      "type": "application/json",
+      "url": "https://shivrajsinh.in/projects.json",
+      "description": "Every website and web app in Shivrajsinh Zala's portfolio, with summary, tech stack and live links.",
+      "representativeQueries": [
+        "what websites has Shivrajsinh Zala built",
+        "show Shivrajsinh Zala's live projects",
+        "which tech stack does Shivrajsinh Zala use"
+      ],
+      "capabilities": ["portfolio", "projects"]
+    },
+    {
+      "identifier": "urn:air:shivrajsinh.in:portfolio:profile",
+      "displayName": "Shivrajsinh Zala profile",
+      "type": "application/ld+json",
+      "url": "https://shivrajsinh.in/profile.jsonld",
+      "description": "Schema.org Person profile: job, location, education, skills, contact and social links.",
+      "representativeQueries": [
+        "who is Shivrajsinh Zala",
+        "how do I contact Shivrajsinh Zala",
+        "where does Shivrajsinh Zala work"
+      ],
+      "capabilities": ["profile", "contact"]
+    }
+  ]
+}

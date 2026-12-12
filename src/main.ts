@@ -21,6 +21,13 @@ if (lenis) {
   requestAnimationFrame(raf);
 }
 
+// Run below-the-fold setup after the first paint so the page shows up sooner
+function whenIdle(fn: () => void): void {
+  const ric = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+  if (ric) ric(fn, { timeout: 1200 });
+  else setTimeout(fn, 120);
+}
+
 function scrollToTarget(target: HTMLElement | number, offset = 0, duration = 1.0): void {
   if (lenis) {
     lenis.scrollTo(target, { offset, duration });
@@ -133,37 +140,6 @@ if (mobMenuBtn && mobMenuDrawer) {
   });
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') setMobOpen(false);
-  });
-}
-
-// ===== HERO AMBIENT FLOATING WORDS (NON-CODER FRIENDLY) =====
-const glyphCloud = document.getElementById('glyph-cloud');
-const WORDS = [
-  '50+ Websites',
-  'Fast on Mobile',
-  'Google Ready',
-  'Custom Design',
-  'Easy to Update',
-  'WordPress',
-  'Online Stores',
-  'Smooth Motion',
-  'Rajkot, India',
-  'Rising Star 2025',
-  'Squarespace',
-  'Shopify',
-];
-if (glyphCloud) {
-  WORDS.forEach((tok, i) => {
-    const el = document.createElement('span');
-    el.className = 'glyph-tok';
-    el.textContent = tok;
-    const angle = (i / WORDS.length) * Math.PI * 2;
-    const rx = 31 + (i % 3) * 10;
-    const ry = 25 + ((i + 1) % 3) * 10;
-    el.style.left = `${50 + Math.cos(angle) * rx}%`;
-    el.style.top = `${52 + Math.sin(angle) * ry}%`;
-    el.style.animationDelay = `${i * -0.9}s`;
-    glyphCloud.appendChild(el);
   });
 }
 
@@ -987,8 +963,7 @@ toggleProjectsBtn.addEventListener('click', () => {
     if (work && work.getBoundingClientRect().top < 0) scrollToTarget(work, -20, 0.8);
   }
 });
-renderProjects();
-initScrollReveals();
+whenIdle(() => renderProjects());
 
 // ===== UNIFIED INTERACTIVE PLAYGROUND (12 REAL BRAND LOGOS + 8 3D OBJECTS IN ARTFUL ZERO-OVERLAP MESS!) =====
 const knollStage = document.getElementById('knoll-stage')!;
@@ -1088,6 +1063,7 @@ function bindDraggable(item: HTMLElement, onTap?: () => void): void {
   item.addEventListener('pointercancel', endDrag);
 }
 
+function initKnoll(): void {
 // Collect the 8 3D object items already in the DOM, then interleave them with the 12 real brand tiles
 const graphicItems = Array.from(knollStage.querySelectorAll<HTMLElement>('.knoll-item[data-note]'));
 graphicItems.forEach((el) => {
@@ -1200,9 +1176,12 @@ knollStage.querySelectorAll('img').forEach((img) => {
 });
 
 window.addEventListener('resize', layoutControlledMess);
-window.addEventListener('load', layoutControlledMess);
+if (document.readyState === 'complete') layoutControlledMess();
+else window.addEventListener('load', layoutControlledMess);
 setTimeout(layoutControlledMess, 80);
 setTimeout(layoutControlledMess, 400);
+}
+whenIdle(initKnoll);
 
 // ===== LIVE TIMEZONES (FOOTER) =====
 const tzEls = Array.from(document.querySelectorAll<HTMLElement>('[data-tz]'));
@@ -1318,4 +1297,86 @@ function initSwipeHints(): void {
     update();
   });
 }
-initSwipeHints();
+whenIdle(initSwipeHints);
+
+// ===== WEBMCP: TOOLS AI AGENTS IN THE BROWSER CAN CALL (feature-detected, read-only) =====
+type WebMcpTool = {
+  name: string;
+  description: string;
+  inputSchema: Record<string, unknown>;
+  annotations?: Record<string, boolean>;
+  execute: (input: Record<string, unknown>) => Promise<string>;
+};
+const modelContext = ((document as unknown as { modelContext?: { registerTool: (t: WebMcpTool) => unknown } }).modelContext ||
+  (navigator as unknown as { modelContext?: { registerTool: (t: WebMcpTool) => unknown } }).modelContext) as
+  | { registerTool: (t: WebMcpTool) => unknown }
+  | undefined;
+
+if (modelContext && typeof modelContext.registerTool === 'function') {
+  const tools: WebMcpTool[] = [
+    {
+      name: 'list_projects',
+      description: "List the websites and web apps in Shivrajsinh Zala's portfolio, with summary, tech stack and live links.",
+      inputSchema: {
+        type: 'object',
+        properties: {
+          featuredOnly: { type: 'boolean', description: 'Only return featured projects' },
+        },
+      },
+      annotations: { readOnlyHint: true },
+      execute: async (input) => {
+        const list = PROJECTS.filter((p) => !input.featuredOnly || p.featured).map((p) => ({
+          title: p.title,
+          summary: p.summary,
+          stack: p.stack,
+          links: p.links.filter((l) => l.url.startsWith('http')).map((l) => l.url),
+        }));
+        return JSON.stringify(list);
+      },
+    },
+    {
+      name: 'get_contact_details',
+      description: 'Get how to reach Shivrajsinh Zala: email, booking link for a free 15-minute call, and social profiles.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: { readOnlyHint: true },
+      execute: async () =>
+        JSON.stringify({
+          name: 'Shivrajsinh Zala',
+          role: 'Frontend Developer, Just Digital Gurus, Rajkot, India',
+          email: 'hello@shivrajsinh.in',
+          bookCall: 'https://calendar.app.google/rtr4faxh24UnHQBn9',
+          contactForm: 'https://shivrajsinh.in/contact',
+          github: 'https://github.com/shivrajsinhzala',
+          linkedin: 'https://www.linkedin.com/in/shivrajsinh-zala/',
+        }),
+    },
+    {
+      name: 'show_section',
+      description: 'Scroll the portfolio page to a section so the visitor can see it.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          section: {
+            type: 'string',
+            enum: ['about', 'process', 'craft', 'work', 'proof', 'play', 'contact'],
+            description: 'Section id: about, process (how I work), craft (skills), work (projects), proof (Google results), play (tools desk), contact',
+          },
+        },
+        required: ['section'],
+      },
+      execute: async (input) => {
+        const el = document.getElementById(String(input.section));
+        if (!el) return `No section called ${String(input.section)}.`;
+        scrollToTarget(el, -20, 1.0);
+        return `Showing the ${String(input.section)} section.`;
+      },
+    },
+  ];
+  tools.forEach((t) => {
+    try {
+      void modelContext.registerTool(t);
+    } catch {
+      // API shape changed or not allowed here; the page works without it
+    }
+  });
+}

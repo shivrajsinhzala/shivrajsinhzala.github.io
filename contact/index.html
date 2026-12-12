@@ -43,7 +43,7 @@
     <header class="floating-nav">
       <div class="justify-self-start">
         <a href="/" class="nav-brand-pill sticker-pill inline-flex items-center gap-2 px-3.5 py-2 text-[#141414] no-underline min-h-[44px]" style="transform: rotate(-3deg)">
-          <img src="/assets/3d/keycap.webp?v=3" alt="" width="24" height="24" class="w-6 h-6 object-contain" />
+          <img src="/assets/3d/keycap.webp?v=4" alt="" width="24" height="24" class="w-6 h-6 object-contain" />
           <span class="font-display font-bold text-base tracking-tight">SZ</span>
         </a>
       </div>
@@ -154,14 +154,14 @@
           <!-- Right: Bulletproof Inquiry Form -->
           <div class="lg:col-span-8 rounded-[26px] border-2 border-[#141414] bg-white p-6 sm:p-8 shadow-[0_8px_0_#141414] relative">
             <img
-              src="/assets/3d/hand.webp?v=3"
+              src="/assets/3d/hand.webp?v=4"
               alt=""
               width="64"
               height="74"
               class="hidden sm:block w-14 h-auto absolute -top-7 right-6 rotate-12 pointer-events-none drop-shadow-[0_8px_10px_rgba(0,0,0,0.2)]"
             />
 
-            <form id="contact-form" class="space-y-5" novalidate>
+            <form id="contact-form" class="space-y-5" novalidate toolname="send_project_inquiry" tooldescription="Fill in a website project inquiry to Shivrajsinh Zala (name, email, service, budget, message). The visitor reviews and sends it.">
               <div id="form-status-banner" class="hidden rounded-xl border-2 border-[#141414] px-4 py-3 font-mono-code text-xs font-bold"></div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -172,6 +172,7 @@
                   <input
                     id="name"
                     name="name"
+                    toolparamdescription="Visitor's full name"
                     type="text"
                     required
                     placeholder="e.g. Rahul Patel"
@@ -185,6 +186,7 @@
                   <input
                     id="email"
                     name="email"
+                    toolparamdescription="Visitor's email address for the reply"
                     type="email"
                     required
                     placeholder="you@company.com"
@@ -201,6 +203,7 @@
                   <select
                     id="service"
                     name="service"
+                    toolparamdescription="Kind of project, e.g. business website, online store or web app"
                     class="w-full rounded-xl border-2 border-[#141414] bg-[#fafaf9] px-4 py-3 text-sm font-medium text-[#141414] focus:bg-white focus:outline-none"
                   >
                     <option value="Business Website (WordPress / Squarespace)">Business Website (WordPress / Squarespace)</option>
@@ -218,6 +221,7 @@
                   <input
                     id="budget"
                     name="budget"
+                    toolparamdescription="Rough budget for the project, optional"
                     type="text"
                     placeholder="e.g. Launch in 3 weeks"
                     class="w-full rounded-xl border-2 border-[#141414] bg-[#fafaf9] px-4 py-3 text-sm font-medium text-[#141414] focus:bg-white focus:outline-none focus:shadow-[0_4px_0_#1f3dff] transition-shadow"
@@ -232,6 +236,7 @@
                 <textarea
                   id="message"
                   name="message"
+                  toolparamdescription="What the project is about, goals and timeline"
                   rows="5"
                   required
                   placeholder="Share what your business does, any website you like, or what you'd like to improve..."
@@ -314,7 +319,7 @@
       <span id="sound-toggle-icon" aria-hidden="true" class="inline-flex items-center justify-center"></span>
     </button>
     <div id="sz-cursor" class="sz-cursor" aria-hidden="true">
-      <img src="/assets/3d/custom-cursor.webp?v=1" alt="" width="28" height="36" class="sz-cursor-img" />
+      <img src="/assets/3d/custom-cursor.webp?v=2" alt="" width="28" height="36" class="sz-cursor-img" />
       <span id="sz-cursor-pill" class="sz-cursor-pill"></span>
     </div>
 

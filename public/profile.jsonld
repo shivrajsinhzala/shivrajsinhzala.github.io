@@ -1,0 +1,80 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://shivrajsinh.in/#website",
+      "url": "https://shivrajsinh.in/",
+      "name": "Shivrajsinh Zala",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://shivrajsinh.in/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://shivrajsinh.in/#profile",
+      "url": "https://shivrajsinh.in/",
+      "name": "Shivrajsinh Zala · Frontend Developer, Rajkot",
+      "isPartOf": {
+        "@id": "https://shivrajsinh.in/#website"
+      },
+      "mainEntity": {
+        "@id": "https://shivrajsinh.in/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://shivrajsinh.in/#person",
+      "name": "Shivrajsinh Zala",
+      "url": "https://shivrajsinh.in/",
+      "image": "https://shivrajsinh.in/assets/images/shivrajsinh-zala-frontend-developer-rajkot.webp",
+      "jobTitle": "Frontend Developer",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Just Digital Gurus",
+        "url": "https://justdigitalgurus.com"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Rajkot",
+        "addressRegion": "Gujarat",
+        "addressCountry": "IN"
+      },
+      "email": "mailto:hello@shivrajsinh.in",
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "B H Gardi College, Rajkot (GTU)"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "OMVVIM College, Morbi (Saurashtra University)"
+        }
+      ],
+      "award": "Rising Star Award 2025",
+      "knowsAbout": [
+        "Web development",
+        "Frontend development",
+        "WordPress",
+        "Shopify",
+        "Squarespace",
+        "Webflow",
+        "Astro",
+        "Tailwind CSS",
+        "Technical SEO"
+      ],
+      "knowsLanguage": [
+        "en",
+        "gu",
+        "hi"
+      ],
+      "sameAs": [
+        "https://github.com/shivrajsinhzala",
+        "https://www.linkedin.com/in/shivrajsinh-zala/",
+        "https://www.instagram.com/shivrajsinh.sh",
+        "https://t.me/ShivrajsinhZala"
+      ]
+    }
+  ]
+}

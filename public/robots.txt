@@ -23,6 +23,9 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
+# Agent resource discovery
+Agentmap: https://shivrajsinh.in/.well-known/ard.json
+
 # Sitemaps
 Sitemap: https://shivrajsinh.in/sitemap-index.xml
 Sitemap: https://shivrajsinh.in/image-sitemap.xml
