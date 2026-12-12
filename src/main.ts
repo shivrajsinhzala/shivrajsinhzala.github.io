@@ -884,7 +884,13 @@ const revealObserver =
     ? new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            entry.target.classList.toggle('is-in', entry.isIntersecting);
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+            } else if (entry.boundingClientRect.top > 0) {
+              // Only reset cards that leave through the bottom. Resetting at the top edge
+              // slides them back into view, which re-triggers them and makes them jiggle.
+              entry.target.classList.remove('is-in');
+            }
           });
         },
         { threshold: 0.02, rootMargin: '0px 0px -28px 0px' }
