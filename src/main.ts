@@ -279,6 +279,42 @@ heroChai?.addEventListener('click', () => {
   spawnPopBubble(heroChai, `☕ +${chaiCount} ${drink}!`, '#ffe900', '#141414');
 });
 
+// Hero avatar: two 3D cartoon versions. A click shows the next one, and it also
+// changes quietly while the hero is off screen or the tab is in the background.
+const AVATARS = ['toy', 'clay'];
+let avatarIdx = 0;
+const portraitImg = document.getElementById('portrait-img') as HTMLImageElement | null;
+function avatarSrcset(name: string): string {
+  return `/assets/images/hero-avatar-${name}-420.webp?v=1 420w, /assets/images/hero-avatar-${name}.webp?v=1 640w`;
+}
+function nextAvatar(): void {
+  if (!portraitImg) return;
+  avatarIdx = (avatarIdx + 1) % AVATARS.length;
+  const name = AVATARS[avatarIdx];
+  portraitImg.srcset = avatarSrcset(name);
+  portraitImg.src = `/assets/images/hero-avatar-${name}.webp?v=1`;
+}
+if (portraitImg) {
+  // Warm the cache so a swap never shows a blank card
+  whenIdle(() => {
+    AVATARS.slice(1).forEach((name) => {
+      const pre = new Image();
+      pre.sizes = portraitImg.sizes;
+      pre.srcset = avatarSrcset(name);
+    });
+  });
+  let heroSeen: boolean | null = null; // null until the first check, which only records state
+  new IntersectionObserver((entries) => {
+    const visible = entries[0].isIntersecting;
+    // The intro animation can briefly report the card as off screen, so ignore the first moments
+    if (heroSeen && !visible && performance.now() > 1500) nextAvatar();
+    heroSeen = visible;
+  }).observe(portraitImg);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && performance.now() > 1500) nextAvatar();
+  });
+}
+
 // Clickable Hero Portrait Card
 const PORTRAIT_BADGES = ['Available for Projects!', 'Rising Star 2025 ★', '50+ Websites Built', 'Rajkot, India 🇮🇳'];
 let badgeIdx = 0;
@@ -291,6 +327,7 @@ portraitCard?.addEventListener('click', () => {
     badgeIdx++;
   }
   spawnConfettiBurst(portraitCard, 10);
+  setTimeout(nextAvatar, 120);
   portraitCard.style.transform = 'scale(0.97) rotate(-2deg)';
   setTimeout(() => {
     portraitCard.style.transform = '';
