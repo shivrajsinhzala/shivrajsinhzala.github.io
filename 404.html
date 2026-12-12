@@ -13,6 +13,21 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/src/style.css" />
+    <!-- Google Analytics 4: production host only -->
+    <script>
+      (function () {
+        var h = location.hostname;
+        if (!(h === 'shivrajsinh.in' || h === 'www.shivrajsinh.in')) return;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-170NGJN87E';
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', 'G-170NGJN87E');
+      })();
+    </script>
   </head>
   <body class="dot-grid min-h-screen flex items-center justify-center p-6">
     <main class="max-w-lg w-full text-center rounded-[30px] border-2 border-[#141414] bg-white p-8 sm:p-10 shadow-[0_10px_0_#141414]">
