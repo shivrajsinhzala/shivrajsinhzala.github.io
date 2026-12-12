@@ -350,7 +350,7 @@ document.querySelectorAll<HTMLElement>('#proof article').forEach((card, idx) => 
     }, 240);
     spawnPopBubble(
       card,
-      idx === 0 ? '📊 Real Google Search Console metrics!' : '⚡ Verified 97–100 PageSpeed score!',
+      idx === 0 ? '📊 Real Google Search Console metrics!' : '⚡ Verified 100/100 PageSpeed score!',
       '#aadf37',
       '#141414'
     );
