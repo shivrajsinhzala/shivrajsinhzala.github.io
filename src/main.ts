@@ -969,6 +969,10 @@ function renderProjects(): void {
   });
 
   toggleProjectsBtn.textContent = showAllProjects ? 'Show top 6 featured' : `Show all ${PROJECTS.length} projects`;
+  if (typeof initSwipeHints === 'function') {
+    workGrid.scrollLeft = 0;
+    initSwipeHints();
+  }
   const countEl = document.getElementById('project-count');
   if (countEl) countEl.textContent = String(PROJECTS.length);
   initScrollReveals();
@@ -1156,13 +1160,13 @@ function layoutControlledMess(): void {
   if (w <= 0) return;
 
   const isNarrow = w < 460;
-  const cols = w < 330 ? 2 : isNarrow ? 3 : w < 880 ? 4 : 6;
+  const cols = w < 300 ? 3 : isNarrow ? 4 : w < 880 ? 4 : 6;
   const rows = Math.ceil(mixedKnollItems.length / cols);
   const padX = isNarrow ? 10 : 26;
   const padY = isNarrow ? 18 : 28;
   const cellW = (w - padX * 2) / cols;
-  const cellH = isNarrow ? 124 : w < 880 ? 138 : 150;
-  knollStage.style.minHeight = `${Math.max(420, rows * cellH + padY * 2)}px`;
+  const cellH = isNarrow ? 96 : w < 880 ? 138 : 150;
+  knollStage.style.minHeight = `${Math.max(isNarrow ? 300 : 420, rows * cellH + padY * 2)}px`;
 
   mixedKnollItems.forEach((item, i) => {
     const col = i % cols;
@@ -1172,7 +1176,7 @@ function layoutControlledMess(): void {
     const itemW = item.offsetWidth || 84;
     const itemH = item.offsetHeight || 84;
 
-    const scale = isNarrow ? 0.8 : 1;
+    const scale = isNarrow ? 0.66 : 1;
     const visualW = itemW * scale;
     const visualH = itemH * scale;
     const freeX = Math.max(0, cellW - visualW - 18);
@@ -1290,3 +1294,28 @@ if (soundBtn && heroCtas && 'IntersectionObserver' in window) {
   }).observe(heroCtas);
   narrow.addEventListener('change', sync);
 }
+
+// ===== PHONE SWIPE ROWS: "1 / 6 · Swipe for more →" counter under each row =====
+function initSwipeHints(): void {
+  document.querySelectorAll<HTMLElement>('.m-swipe').forEach((row) => {
+    let hint = row.nextElementSibling as HTMLElement | null;
+    if (!hint || !hint.classList.contains('m-swipe-hint')) {
+      hint = document.createElement('p');
+      hint.className = 'm-swipe-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      row.after(hint);
+      row.addEventListener('scroll', () => update(), { passive: true });
+    }
+    const h = hint;
+    const update = () => {
+      const cards = Array.from(row.children) as HTMLElement[];
+      if (!cards.length) return;
+      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : row.clientWidth;
+      const idx = Math.min(cards.length, Math.round(row.scrollLeft / Math.max(1, step)) + 1);
+      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
+      h.innerHTML = `<span>${atEnd ? cards.length : idx} / ${cards.length}</span><span>${atEnd ? '← Swipe back' : 'Swipe for more →'}</span>`;
+    };
+    update();
+  });
+}
+initSwipeHints();

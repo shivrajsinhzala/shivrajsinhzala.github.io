@@ -5,7 +5,7 @@
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/assets/fonts/space-grotesk-600.ttf") format("truetype");
+  src: url("/assets/fonts/space-grotesk-600.woff2") format("woff2"), url("/assets/fonts/space-grotesk-600.ttf") format("truetype");
 }
 
 @font-face {
@@ -13,7 +13,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/assets/fonts/jetbrains-mono-400.ttf") format("truetype");
+  src: url("/assets/fonts/jetbrains-mono-400.woff2") format("woff2"), url("/assets/fonts/jetbrains-mono-400.ttf") format("truetype");
 }
 
 @font-face {
@@ -21,7 +21,7 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/assets/fonts/jetbrains-mono-700.ttf") format("truetype");
+  src: url("/assets/fonts/jetbrains-mono-700.woff2") format("woff2"), url("/assets/fonts/jetbrains-mono-700.ttf") format("truetype");
 }
 
 :root {
@@ -726,7 +726,7 @@ body.bg-tint {
 /* Knolling Playground */
 .knoll-stage {
   position: relative;
-  min-height: 540px;
+  min-height: 300px;
   border: 2px solid var(--ink);
   border-radius: 28px;
   overflow: hidden;
@@ -940,4 +940,42 @@ body.bg-tint {
 
 #hold-ship-btn {
   touch-action: none;
+}
+
+/* Phones: card groups become sideways swipe rows (next card peeks in) to keep the page short */
+@media (max-width: 639px) {
+  .m-swipe {
+    display: flex !important;
+    gap: 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 14px;
+    margin-inline: -2px;
+  }
+  .m-swipe::-webkit-scrollbar {
+    display: none;
+  }
+  .m-swipe > * {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+  .m-swipe-hint {
+    display: flex;
+  }
+}
+.m-swipe-hint {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #575752;
 }
