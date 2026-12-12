@@ -41,7 +41,18 @@ function agentFiles() {
   ].join('\n');
   return {
     name: 'agent-files',
-    generateBundle() {
+    enforce: 'post',
+    generateBundle(_opts, bundle) {
+      // Homepage: inline its stylesheet so the first paint needs no extra request
+      const page = bundle['index.html'];
+      if (page && page.type === 'asset') {
+        let html = String(page.source);
+        html = html.replace(/<link rel="stylesheet" crossorigin href="\/(assets\/[^"]+\.css)">/g, (tag, file) => {
+          const css = bundle[file];
+          return css && css.type === 'asset' ? `<style>${String(css.source)}</style>` : tag;
+        });
+        page.source = html;
+      }
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llms });
       this.emitFile({
         type: 'asset',

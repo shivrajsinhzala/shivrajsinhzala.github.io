@@ -13,7 +13,7 @@ export const TOOLS: ToolTile[] = [
   {
     id: 'claude',
     name: 'Claude',
-    bg: '#D97757',
+    bg: '#AD5F45',
     fg: '#FFFFFF',
     invertIcon: true,
     iconSrc: '/assets/icons/claude.svg',
@@ -22,7 +22,7 @@ export const TOOLS: ToolTile[] = [
   {
     id: 'chatgpt',
     name: 'ChatGPT',
-    bg: '#10A37F',
+    bg: '#0C8466',
     fg: '#FFFFFF',
     invertIcon: true,
     iconSrc: '/assets/icons/openai.svg',
@@ -40,7 +40,7 @@ export const TOOLS: ToolTile[] = [
   {
     id: 'gemini',
     name: 'Gemini',
-    bg: '#1A73E8',
+    bg: '#1971E5',
     fg: '#FFFFFF',
     invertIcon: true,
     iconSrc: '/assets/icons/googlegemini.svg',
@@ -67,7 +67,7 @@ export const TOOLS: ToolTile[] = [
   {
     id: 'webflow',
     name: 'Webflow',
-    bg: '#146EF5',
+    bg: '#136CF2',
     fg: '#FFFFFF',
     invertIcon: true,
     iconSrc: '/assets/icons/webflow.svg',
@@ -76,7 +76,7 @@ export const TOOLS: ToolTile[] = [
   {
     id: 'shopify',
     name: 'Shopify',
-    bg: '#5E8E3E',
+    bg: '#547F37',
     fg: '#FFFFFF',
     invertIcon: true,
     iconSrc: '/assets/icons/shopify.svg',
@@ -112,7 +112,7 @@ export const TOOLS: ToolTile[] = [
   {
     id: 'cloudflare',
     name: 'Cloudflare',
-    bg: '#F38020',
+    bg: '#B35E17',
     fg: '#FFFFFF',
     invertIcon: true,
     iconSrc: '/assets/icons/cloudflare.svg',

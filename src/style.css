@@ -1002,3 +1002,10 @@ body.bg-tint {
     font-size: 13px;
   }
 }
+
+/* Off-screen sections skip layout and paint until they get near the screen */
+#play,
+#contact {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1000px;
+}
