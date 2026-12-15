@@ -1073,3 +1073,28 @@ body.bg-tint {
 .is-offscreen *::after {
   animation-play-state: paused !important;
 }
+
+/* Home page backdrop: warm off-white paper with a faint graph grid, fine grain, and soft
+   yellow/blue glows near the top, so the page isn't a flat colour. (Sub-pages use .dot-grid.) */
+body:not(.dot-grid) {
+  --paper: #fbfbf7;
+  background-color: var(--paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(48% 60% at 12% 0%, rgba(255, 233, 0, 0.2), transparent 72%),
+    radial-gradient(42% 55% at 92% 6%, rgba(31, 61, 255, 0.1), transparent 70%),
+    linear-gradient(rgba(20, 20, 20, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 20, 20, 0.045) 1px, transparent 1px);
+  background-size: 180px 180px, 100% 1500px, 100% 1500px, 32px 32px, 32px 32px;
+  background-repeat: repeat, no-repeat, no-repeat, repeat, repeat;
+  background-position: 0 0, 0 0, 0 0, -1px -1px, -1px -1px;
+}
+html:has(body:not(.dot-grid)) {
+  background-color: #fbfbf7;
+}
+/* On phones main covers the footer, so it carries the same backdrop */
+@media (max-width: 639px) {
+  body:not(.dot-grid) main#top {
+    background: inherit;
+  }
+}
