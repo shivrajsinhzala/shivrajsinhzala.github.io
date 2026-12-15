@@ -1013,9 +1013,9 @@ const knollStage = document.getElementById('knoll-stage')!;
 
 let knollZ = 10;
 
-// Mouse/pen: drag straight away. Touch: a quick swipe scrolls the page as normal;
-// press and hold ~0.2s to pick an item up, then drag it. A short tap shows its note.
-const HOLD_TO_DRAG_MS = 220;
+// Touching an item picks it up straight away (touch-action: none on items, so the page
+// doesn't scroll under the finger). Empty space on the desk still scrolls the page.
+// A short tap without moving shows the item's note.
 
 function bindDraggable(item: HTMLElement, onTap?: () => void): void {
   let pressed = false; // finger/mouse is down on this item
@@ -1025,7 +1025,6 @@ function bindDraggable(item: HTMLElement, onTap?: () => void): void {
   let startY = 0;
   let offsetX = 0;
   let offsetY = 0;
-  let holdTimer = 0;
   let pointerId = 0;
 
   const pickUp = () => {
@@ -1053,27 +1052,12 @@ function bindDraggable(item: HTMLElement, onTap?: () => void): void {
     const rect = item.getBoundingClientRect();
     offsetX = e.clientX - rect.left;
     offsetY = e.clientY - rect.top;
-    clearTimeout(holdTimer);
-    if (e.pointerType === 'touch') {
-      holdTimer = window.setTimeout(() => {
-        if (pressed) pickUp();
-      }, HOLD_TO_DRAG_MS);
-    } else {
-      pickUp();
-    }
+    pickUp();
   });
 
   item.addEventListener('pointermove', (e) => {
-    if (!pressed) return;
-    if (!dragging) {
-      // Finger moved before the hold finished: it's a scroll, not a pick-up
-      if (Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) > 10) {
-        pressed = false;
-        clearTimeout(holdTimer);
-      }
-      return;
-    }
-    moved += Math.abs(e.movementX) + Math.abs(e.movementY);
+    if (!pressed || !dragging) return;
+    moved = Math.max(moved, Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY));
     const stageRect = knollStage.getBoundingClientRect();
     const x = Math.max(0, Math.min(stageRect.width - item.offsetWidth, e.clientX - stageRect.left - offsetX));
     const y = Math.max(0, Math.min(stageRect.height - item.offsetHeight, e.clientY - stageRect.top - offsetY));
@@ -1092,7 +1076,6 @@ function bindDraggable(item: HTMLElement, onTap?: () => void): void {
   item.addEventListener('contextmenu', (e) => e.preventDefault());
 
   const endDrag = (e: PointerEvent) => {
-    clearTimeout(holdTimer);
     const wasPressed = pressed;
     const wasDragging = dragging;
     pressed = false;
@@ -1342,10 +1325,12 @@ function syncFooterReveal(): void {
     revealFooter.style.transform = '';
     return;
   }
-  const doc = document.documentElement;
-  const left = Math.max(0, doc.scrollHeight - (window.scrollY + window.innerHeight));
-  const span = revealFooter.offsetHeight + window.innerHeight;
-  revealFooter.style.transform = left < span ? `translate3d(0, ${-0.4 * left}px, 0)` : '';
+  // Where the footer's top edge would be without the effect (it starts where main ends).
+  // While that edge travels from the bottom of the screen to the top, the footer starts 45%
+  // tucked under the page and slides out, landing fully in place as its top reaches the top.
+  const edge = document.getElementById('top')!.getBoundingClientRect().bottom;
+  const vh = window.innerHeight;
+  revealFooter.style.transform = edge > 0 && edge < vh * 1.2 ? `translate3d(0, ${-0.45 * Math.min(edge, vh)}px, 0)` : '';
 }
 window.addEventListener(
   'scroll',

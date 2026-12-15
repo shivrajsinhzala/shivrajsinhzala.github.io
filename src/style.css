@@ -750,7 +750,7 @@ body.bg-tint {
 }
 
 .knoll-item {
-  touch-action: pan-y;
+  touch-action: none;
   -webkit-user-drag: none;
 }
 
