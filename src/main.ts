@@ -1330,10 +1330,40 @@ function initSwipeHints(): void {
   });
 }
 stackQuery.addEventListener('change', initSwipeHints);
+// Footer reveal on phones: the footer trails the scroll at 60% speed while it comes into view,
+// so it looks like it rises from behind the page, and lands in place at the very bottom.
+const revealFooter = document.getElementById('contact');
+const footerReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let footerRaf = 0;
+function syncFooterReveal(): void {
+  footerRaf = 0;
+  if (!revealFooter) return;
+  if (!stackQuery.matches || footerReduceMotion.matches) {
+    revealFooter.style.transform = '';
+    return;
+  }
+  const doc = document.documentElement;
+  const left = Math.max(0, doc.scrollHeight - (window.scrollY + window.innerHeight));
+  const span = revealFooter.offsetHeight + window.innerHeight;
+  revealFooter.style.transform = left < span ? `translate3d(0, ${-0.4 * left}px, 0)` : '';
+}
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!footerRaf) footerRaf = requestAnimationFrame(syncFooterReveal);
+  },
+  { passive: true }
+);
+stackQuery.addEventListener('change', syncFooterReveal);
+whenIdle(syncFooterReveal);
+
 let stackResizeTimer = 0;
 window.addEventListener('resize', () => {
   clearTimeout(stackResizeTimer);
-  stackResizeTimer = window.setTimeout(initSwipeHints, 200);
+  stackResizeTimer = window.setTimeout(() => {
+    initSwipeHints();
+    syncFooterReveal();
+  }, 200);
 });
 whenIdle(initSwipeHints);
 

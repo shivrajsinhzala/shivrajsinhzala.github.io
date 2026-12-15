@@ -1016,3 +1016,31 @@ body.bg-tint {
     padding-top: 24px;
   }
 }
+
+/* Phones: the footer rises from behind the page — main sits above it with rounded bottom
+   corners, and main.ts slides the footer up slower than the scroll until it lands at the end */
+@media (max-width: 639px) {
+  main#top {
+    position: relative;
+    z-index: 1;
+    background-color: inherit;
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 6px 0 var(--ink), 0 22px 40px -18px rgba(0, 0, 0, 0.35);
+    padding-bottom: 8px;
+  }
+  footer#contact.cobalt-footer {
+    position: relative;
+    z-index: 0;
+    margin-top: 0;
+    border-radius: 0;
+    padding-top: 72px;
+    will-change: transform;
+  }
+}
+
+/* Phones: the "How I Work" process section is desktop-only */
+@media (max-width: 639px) {
+  #process {
+    display: none;
+  }
+}
