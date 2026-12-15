@@ -948,12 +948,15 @@ body.bg-tint {
     display: flex !important;
     gap: 14px;
     overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x pan-y;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 2px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding: 4px 2px 14px;
+    /* Room at the top for decorations that poke out of a card (the chess knight) */
+    padding: 30px 2px 14px;
     margin-inline: -2px;
   }
   .m-swipe::-webkit-scrollbar {

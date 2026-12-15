@@ -899,10 +899,15 @@ const revealObserver =
 
 function initScrollReveals(): void {
   const targets = document.querySelectorAll<HTMLElement>(
-    'section h2, #craft .grid > div, .tactile-card, #work-grid .work-card, #proof .deco-pop-btn, #proof article, .tz-card, #knoll-stage, .mascot-drawer'
+    'section h2, #craft .grid > div, .tactile-card, #work-grid .work-card, #proof .deco-pop-btn, #proof article, .tz-card, #knoll-stage, .mascot-drawer, .m-swipe'
   );
+  // On phones, .m-swipe rows scroll sideways and clip their cards vertically, so a card that
+  // slides up inside one shows up cut off. Reveal the whole row there instead of each card.
+  const swipeRows = window.matchMedia('(max-width: 639px)').matches;
   targets.forEach((el, idx) => {
     if (el.dataset.revealReady) return;
+    const inSwipeRow = !!el.parentElement?.closest('.m-swipe');
+    if (el.classList.contains('m-swipe') ? !swipeRows : swipeRows && inSwipeRow) return;
     el.dataset.revealReady = '1';
     el.classList.add('scroll-pop');
     el.style.setProperty('--pop-delay', `${(idx % 4) * 60}ms`);
