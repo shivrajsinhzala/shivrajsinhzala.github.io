@@ -1035,6 +1035,8 @@ body.bg-tint {
     border-radius: 0;
     padding-top: 72px;
     will-change: transform;
+    /* Paint blue below the footer too: iOS Safari's see-through toolbar shows the strip under it */
+    box-shadow: 0 60vh 0 0 var(--brand);
   }
 }
 
