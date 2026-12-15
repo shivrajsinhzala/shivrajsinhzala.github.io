@@ -899,15 +899,10 @@ const revealObserver =
 
 function initScrollReveals(): void {
   const targets = document.querySelectorAll<HTMLElement>(
-    'section h2, #craft .grid > div, .tactile-card, #work-grid .work-card, #proof .deco-pop-btn, #proof article, .tz-card, #knoll-stage, .mascot-drawer, .m-swipe'
+    'section h2, #craft .grid > div, .tactile-card, #work-grid .work-card, #proof .deco-pop-btn, #proof article, .tz-card, #knoll-stage, .mascot-drawer'
   );
-  // On phones, .m-swipe rows scroll sideways and clip their cards vertically, so a card that
-  // slides up inside one shows up cut off. Reveal the whole row there instead of each card.
-  const swipeRows = window.matchMedia('(max-width: 639px)').matches;
   targets.forEach((el, idx) => {
     if (el.dataset.revealReady) return;
-    const inSwipeRow = !!el.parentElement?.closest('.m-swipe');
-    if (el.classList.contains('m-swipe') ? !swipeRows : swipeRows && inSwipeRow) return;
     el.dataset.revealReady = '1';
     el.classList.add('scroll-pop');
     el.style.setProperty('--pop-delay', `${(idx % 4) * 60}ms`);
@@ -1322,29 +1317,24 @@ if (soundBtn && heroCtas && 'IntersectionObserver' in window) {
   narrow.addEventListener('change', sync);
 }
 
-// ===== PHONE SWIPE ROWS: "1 / 6 · Swipe for more →" counter under each row =====
+// ===== PHONE CARD STACKS: cards pin under the header and the next one slides over them =====
+// Only rows whose cards all fit on screen stack; a taller card would have its bottom hidden.
+const stackQuery = window.matchMedia('(max-width: 639px)');
 function initSwipeHints(): void {
   document.querySelectorAll<HTMLElement>('.m-swipe').forEach((row) => {
-    let hint = row.nextElementSibling as HTMLElement | null;
-    if (!hint || !hint.classList.contains('m-swipe-hint')) {
-      hint = document.createElement('p');
-      hint.className = 'm-swipe-hint';
-      hint.setAttribute('aria-hidden', 'true');
-      row.after(hint);
-      row.addEventListener('scroll', () => update(), { passive: true });
-    }
-    const h = hint;
-    const update = () => {
-      const cards = Array.from(row.children) as HTMLElement[];
-      if (!cards.length) return;
-      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : row.clientWidth;
-      const idx = Math.min(cards.length, Math.round(row.scrollLeft / Math.max(1, step)) + 1);
-      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-      h.innerHTML = `<span>${atEnd ? cards.length : idx} / ${cards.length}</span><span>${atEnd ? '← Swipe back' : 'Swipe for more →'}</span>`;
-    };
-    update();
+    const cards = Array.from(row.children) as HTMLElement[];
+    cards.forEach((card, i) => card.style.setProperty('--stack-i', String(Math.min(i, 5))));
+    const room = window.innerHeight - 92 - Math.min(cards.length - 1, 5) * 12 - 16;
+    const fits = cards.every((card) => card.offsetHeight <= room);
+    row.classList.toggle('is-stack', stackQuery.matches && cards.length > 1 && fits);
   });
 }
+stackQuery.addEventListener('change', initSwipeHints);
+let stackResizeTimer = 0;
+window.addEventListener('resize', () => {
+  clearTimeout(stackResizeTimer);
+  stackResizeTimer = window.setTimeout(initSwipeHints, 200);
+});
 whenIdle(initSwipeHints);
 
 // ===== WEBMCP: TOOLS AI AGENTS IN THE BROWSER CAN CALL (feature-detected, read-only) =====

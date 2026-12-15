@@ -942,45 +942,21 @@ body.bg-tint {
   touch-action: none;
 }
 
-/* Phones: card groups become sideways swipe rows (next card peeks in) to keep the page short */
+/* Phones: card groups stack vertically. In rows marked .is-stack (every card fits on screen),
+   each card pins under the header and the next one slides up over it as you scroll. */
 @media (max-width: 639px) {
   .m-swipe {
     display: flex !important;
-    gap: 14px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    touch-action: pan-x pan-y;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 2px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    /* Room at the top for decorations that poke out of a card (the chess knight) */
-    padding: 30px 2px 14px;
-    margin-inline: -2px;
+    flex-direction: column;
+    gap: 18px;
   }
-  .m-swipe::-webkit-scrollbar {
-    display: none;
-  }
-  .m-swipe > * {
-    flex: 0 0 86%;
-    scroll-snap-align: start;
-    min-width: 0;
-  }
-  .m-swipe-hint {
-    display: flex;
+  .m-swipe.is-stack > * {
+    position: sticky;
+    top: calc(92px + var(--stack-i, 0) * 12px);
   }
 }
 .m-swipe-hint {
   display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 2px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: #575752;
 }
 
 /* Desktop header: page links after the section links */
@@ -1011,4 +987,32 @@ body.bg-tint {
 #contact {
   content-visibility: auto;
   contain-intrinsic-size: auto 1000px;
+}
+
+/* Phones: tighter story bio — less dead space around it, calmer type, smaller pills */
+@media (max-width: 639px) {
+  .hero-section {
+    padding-bottom: 28px;
+  }
+  .bio-section {
+    padding: 36px 16px 28px;
+  }
+  .bio-text {
+    font-size: 23px;
+    line-height: 1.55;
+    letter-spacing: -0.015em;
+  }
+  .bio-line + .bio-line {
+    margin-top: 6px;
+  }
+  .bio-pill {
+    padding: 0 10px 2px;
+    margin: 3px 2px;
+    font-size: 0.86em;
+    border-width: 2px;
+    box-shadow: 0 2px 0 var(--ink);
+  }
+  .process-runway {
+    padding-top: 24px;
+  }
 }
