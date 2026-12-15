@@ -361,7 +361,7 @@ document.querySelectorAll<HTMLElement>('section .sticker-pill').forEach((pill) =
 });
 
 const CREDENTIAL_POPS = [
-  '💼 2+ yrs experience · 50+ client sites!',
+  '💼 2+ yrs at JDG · 50+ sites shipped!',
   '🎓 MCA (GTU) & BCA Graduate!',
   '🌐 Fluent in English, Gujarati & Hindi!',
 ];
@@ -403,10 +403,10 @@ document.querySelectorAll<HTMLElement>('.bio-pill').forEach((pill) => {
     const label = pill.textContent?.trim() || '';
     const map: Record<string, string> = {
       Rajkot: '📍 22.3039° N, 70.8022° E',
-      listen: '👂 Your goals come first!',
+      build: '🛠️ Hand-coded, no page builders!',
       design: '🎨 Clean, zero-template UI!',
       launch: '🚀 Live & fast worldwide!',
-      '50+ live websites': '🎉 50+ happy launches!',
+      '50+ live websites': '🎉 50+ launches and counting!',
     };
     spawnPopBubble(pill, map[label] || `✦ ${label}!`, '#ffe900', '#141414');
   });
@@ -556,103 +556,9 @@ if (trophySlot) {
   mvObserver.observe(trophySlot);
 }
 
-// ===== SCROLL CHOREOGRAPHY (BIO + 5-STEP PROCESS + NAV) =====
+// ===== SCROLL CHOREOGRAPHY (BIO + NAV) =====
 const bioLines = Array.from(document.querySelectorAll<HTMLElement>('.bio-line'));
-const processRunway = document.getElementById('process')!;
-const processSteps = Array.from(document.querySelectorAll<HTMLButtonElement>('.step-pill'));
-const processSpinKeycap = document.getElementById('process-spin-keycap');
-const mockupStatusBar = document.getElementById('mockup-status-bar')!;
-const mockupBadge = document.getElementById('mockup-badge')!;
-const processNotes = Array.from(document.querySelectorAll<HTMLElement>('.torn-note'));
-const scanBeam = document.getElementById('scan-beam')!;
-const polishedUiLayer = document.getElementById('polished-ui-layer')!;
-const shipPrCard = document.getElementById('ship-pr-card')!;
-
-let currentProcessStep = -1;
-
-const STEP_META = [
-  { status: 'yourbusiness.com · Step 01 / Understanding Your Goals', badge: '6 ideas' },
-  { status: 'yourbusiness.com · Step 02 / Focusing on What Works', badge: '4 kept' },
-  { status: 'yourbusiness.com · Step 03 / Designing & Building', badge: 'Building' },
-  { status: 'yourbusiness.com · Step 04 / Launching Live', badge: 'Live ✓' },
-  { status: 'yourbusiness.com · Step 05 / Real Business Results', badge: '99 Speed' },
-];
-
-function applyProcessStep(step: number): void {
-  if (step === currentProcessStep) return;
-  currentProcessStep = step;
-
-  processSteps.forEach((btn, i) => btn.classList.toggle('is-active', i === step));
-  mockupStatusBar.textContent = STEP_META[step].status;
-  mockupBadge.textContent = STEP_META[step].badge;
-  const mobileCounter = document.getElementById('process-mobile-counter');
-  if (mobileCounter) mobileCounter.textContent = `Step ${step + 1} of 5`;
-
-  processNotes.forEach((note) => {
-    const keep = note.dataset.keep === 'true';
-    const metric = note.querySelector('.note-metric');
-    note.classList.toggle('is-cut', step >= 1 && !keep);
-    note.classList.toggle('is-kept', step >= 1 && keep);
-    if (metric) metric.classList.toggle('hidden', step !== 4);
-  });
-
-  if (step === 2) {
-    scanBeam.style.opacity = '1';
-    scanBeam.style.left = '100%';
-    polishedUiLayer.style.clipPath = 'inset(0 0% 0 0)';
-    shipPrCard.style.opacity = '0';
-    shipPrCard.style.transform = 'translateY(10px)';
-  } else if (step === 3) {
-    scanBeam.style.opacity = '0';
-    polishedUiLayer.style.clipPath = 'inset(0 0% 0 0)';
-    shipPrCard.style.opacity = '1';
-    shipPrCard.style.transform = 'translateY(0)';
-  } else {
-    scanBeam.style.opacity = '0';
-    scanBeam.style.left = '0%';
-    polishedUiLayer.style.clipPath = 'inset(0 100% 0 0)';
-    shipPrCard.style.opacity = '0';
-    shipPrCard.style.transform = 'translateY(10px)';
-  }
-}
-
-processSteps.forEach((btn) => {
-  btn.addEventListener('click', () => {
-    playClick();
-    const s = Number(btn.dataset.step || '0');
-    applyProcessStep(s);
-    if (window.innerWidth >= 1024) {
-      const rect = processRunway.getBoundingClientRect();
-      const runwayTop = window.scrollY + rect.top;
-      const maxOffset = Math.max(1, processRunway.offsetHeight - window.innerHeight);
-      scrollToTarget(runwayTop + (s / 4.2) * maxOffset, 0, 0.7);
-    }
-  });
-});
-
-document.getElementById('process-prev-mobile')?.addEventListener('click', () => {
-  playClick();
-  applyProcessStep((currentProcessStep + 4) % 5);
-});
-document.getElementById('process-next-mobile')?.addEventListener('click', () => {
-  playClick();
-  applyProcessStep((currentProcessStep + 1) % 5);
-});
-
-// Clickable Process Spinning Keycap (advances step!)
-processSpinKeycap?.addEventListener('click', () => {
-  const next = (currentProcessStep + 1) % 5;
-  applyProcessStep(next);
-  spawnPopBubble(processSpinKeycap, `Step 0${next + 1} ✓`, '#ffe900', '#141414');
-});
-
-function getSectionProgress(el: HTMLElement): number {
-  const rect = el.getBoundingClientRect();
-  const total = Math.max(1, el.offsetHeight - window.innerHeight);
-  return Math.max(0, Math.min(1, -rect.top / total));
-}
-
-const sectionIds = ['about', 'process', 'craft', 'work', 'play'];
+const sectionIds = ['about', 'craft', 'work', 'play'];
 
 function onScrollUpdate(): void {
   updateHeroParallax();
@@ -663,22 +569,6 @@ function onScrollUpdate(): void {
     const active = r.top < window.innerHeight * 0.78 && r.bottom > window.innerHeight * 0.06;
     line.classList.toggle('is-lit', active);
   });
-
-  // Process background tint + 5-step scrub (sticky scroll on desktop >= 1024px; interactive tabs on mobile)
-  const procRect = processRunway.getBoundingClientRect();
-  const inProcess = procRect.top < window.innerHeight * 0.45 && procRect.bottom > window.innerHeight * 0.45;
-  document.body.classList.toggle('bg-tint', inProcess);
-
-  if (window.innerWidth >= 1024) {
-    const pp = getSectionProgress(processRunway);
-    if (processSpinKeycap) {
-      processSpinKeycap.style.transform = `rotate(${pp * 360}deg)`;
-    }
-    const stepIdx = Math.min(4, Math.floor(pp * 5));
-    applyProcessStep(stepIdx);
-  } else if (currentProcessStep < 0) {
-    applyProcessStep(0);
-  }
 
   // Active nav link
   let activeId = 'about';
@@ -707,7 +597,6 @@ window.addEventListener(
   { passive: true }
 );
 window.addEventListener('resize', onScrollUpdate);
-applyProcessStep(0);
 onScrollUpdate();
 
 // ===== BENTO INTERACTIONS =====
@@ -727,14 +616,14 @@ document.querySelectorAll<HTMLButtonElement>('.stack-mode-btn').forEach((btn) =>
 
     if (btn.dataset.mode === 'code') {
       if (stackMarqueeTilt) stackMarqueeTilt.style.transform = 'rotate(8deg)';
-      stackModeTitle.textContent = 'Custom Interactive Web Apps';
+      stackModeTitle.textContent = 'Side Projects & Web Apps';
       stackModeDesc.textContent =
-        'Fast custom web tools, live transit trackers, booking directories, and smooth animated experiences tailored from scratch.';
+        'My own web tools, live transit trackers, directories and animated experiments, built from scratch.';
     } else {
       if (stackMarqueeTilt) stackMarqueeTilt.style.transform = 'rotate(-8deg)';
-      stackModeTitle.textContent = 'Business Websites & Online Stores';
+      stackModeTitle.textContent = 'Websites & Online Stores';
       stackModeDesc.textContent =
-        'Clean, easy-to-update WordPress, Squarespace, Webflow, and Shopify stores built to rank on Google and turn visitors into customers.';
+        'WordPress, Squarespace, Webflow and Shopify builds — fast, easy to update, and set up to rank on Google.';
     }
   });
 });
@@ -852,7 +741,7 @@ function tickHold(): void {
     holdBtn.classList.add('is-ok');
     playSuccess();
     spawnConfettiBurst(holdBtn, 14);
-    spawnPopBubble(holdBtn, '🚀 Boom — Your Site Is Live!', '#aadf37', '#141414');
+    spawnPopBubble(holdBtn, '🚀 Boom — it’s live!', '#aadf37', '#141414');
     holdLabel.textContent = 'Launched Live ✓';
     holdStatus.textContent = 'ready for visitors!';
     setTimeout(() => {
@@ -1410,8 +1299,8 @@ if (modelContext && typeof modelContext.registerTool === 'function') {
         properties: {
           section: {
             type: 'string',
-            enum: ['about', 'process', 'craft', 'work', 'proof', 'play', 'contact'],
-            description: 'Section id: about, process (how I work), craft (skills), work (projects), proof (Google results), play (tools desk), contact',
+            enum: ['about', 'craft', 'work', 'proof', 'play', 'contact'],
+            description: 'Section id: about, craft (skills), work (projects), proof (Google results), play (tools desk), contact',
           },
         },
         required: ['section'],

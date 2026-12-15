@@ -265,7 +265,7 @@ export const SKILLS: SkillItem[] = [
     name: 'Webflow',
     level: 85,
     tagline: 'CMS & kinetic interactions',
-    details: 'Designer-grade responsive systems, clean CMS collections, and smooth client handoff without WP overhead.',
+    details: 'Designer-grade responsive systems, clean CMS collections, and editor-friendly builds without WP overhead.',
     color: '#e00062',
   },
   {
@@ -273,8 +273,8 @@ export const SKILLS: SkillItem[] = [
     num: '04',
     name: 'Shopify',
     level: 80,
-    tagline: 'E-commerce that actually sells',
-    details: 'Storefront engineering, Liquid customization, conversion-focused product pages, and payment flows.',
+    tagline: 'Storefronts & Liquid',
+    details: 'Storefront engineering, Liquid customization, product page layouts, and payment flows.',
     color: '#ff5e00',
   },
   {
@@ -282,7 +282,7 @@ export const SKILLS: SkillItem[] = [
     num: '05',
     name: 'Digital Marketing',
     level: 78,
-    tagline: 'Listings that rank & convert',
+    tagline: 'SEO & marketplace listings',
     details: 'Technical SEO, Amazon marketplace optimization, product photography direction, and brand positioning.',
     color: '#9d00ff',
   },
