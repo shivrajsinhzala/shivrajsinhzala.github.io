@@ -8,9 +8,10 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const lenis: Lenis | null = reduceMotion
   ? null
   : new Lenis({
-      duration: 1.0,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      touchMultiplier: 1.4,
+      // Wheel/trackpad only; touch keeps the phone's native scrolling (smoothest on iOS/Android)
+      lerp: 0.1,
+      wheelMultiplier: 1,
+      syncTouch: false,
     });
 
 if (lenis) {
@@ -476,8 +477,13 @@ let pointerNX = 0;
 let pointerNY = 0;
 let hasPointerMoved = false;
 
+let heroParallaxParked = false;
 function updateHeroParallax(): void {
   if (reduceMotion) return;
+  // Past the hero nothing moves, so skip the per-frame style writes
+  const pastHero = window.scrollY > window.innerHeight * 1.6;
+  if (pastHero && heroParallaxParked) return;
+  heroParallaxParked = pastHero;
   const scrollFactor = Math.min(1.5, window.scrollY / Math.max(420, window.innerHeight));
   heroFlankItems.forEach((el) => {
     const depth = Number(el.dataset.parallax || '12');
@@ -570,7 +576,8 @@ function onScrollUpdate(): void {
     line.classList.toggle('is-lit', active);
   });
 
-  // Active nav link
+  // Active nav link (desktop nav only)
+  if (window.innerWidth < 860) return;
   let activeId = 'about';
   for (const id of sectionIds) {
     const sec = document.getElementById(id);
@@ -1202,42 +1209,23 @@ function initSwipeHints(): void {
   });
 }
 stackQuery.addEventListener('change', initSwipeHints);
-// Footer reveal on phones: the footer trails the scroll at 60% speed while it comes into view,
-// so it looks like it rises from behind the page, and lands in place at the very bottom.
-const revealFooter = document.getElementById('contact');
-const footerReduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let footerRaf = 0;
-function syncFooterReveal(): void {
-  footerRaf = 0;
-  if (!revealFooter) return;
-  if (!stackQuery.matches || footerReduceMotion.matches) {
-    revealFooter.style.transform = '';
-    return;
-  }
-  // Where the footer's top edge would be without the effect (it starts where main ends).
-  // While that edge travels from the bottom of the screen to the top, the footer starts 45%
-  // tucked under the page and slides out, landing fully in place as its top reaches the top.
-  const edge = document.getElementById('top')!.getBoundingClientRect().bottom;
-  const vh = window.innerHeight;
-  revealFooter.style.transform = edge > 0 && edge < vh * 1.2 ? `translate3d(0, ${-0.45 * Math.min(edge, vh)}px, 0)` : '';
+// Footer reveal on phones is a CSS scroll-driven animation (see style.css), so it runs in step
+// with the browser's own scrolling instead of lagging behind JS scroll events.
+
+// Pause looping decorative animations in sections that are off screen: fewer layers
+// animating at once keeps scrolling smooth, especially on phones.
+if ('IntersectionObserver' in window) {
+  const idleObserver = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-offscreen', !e.isIntersecting)),
+    { rootMargin: '200px 0px' }
+  );
+  document.querySelectorAll<HTMLElement>('#hero-section, #craft, #play').forEach((el) => idleObserver.observe(el));
 }
-window.addEventListener(
-  'scroll',
-  () => {
-    if (!footerRaf) footerRaf = requestAnimationFrame(syncFooterReveal);
-  },
-  { passive: true }
-);
-stackQuery.addEventListener('change', syncFooterReveal);
-whenIdle(syncFooterReveal);
 
 let stackResizeTimer = 0;
 window.addEventListener('resize', () => {
   clearTimeout(stackResizeTimer);
-  stackResizeTimer = window.setTimeout(() => {
-    initSwipeHints();
-    syncFooterReveal();
-  }, 200);
+  stackResizeTimer = window.setTimeout(initSwipeHints, 200);
 });
 whenIdle(initSwipeHints);
 

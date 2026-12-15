@@ -983,8 +983,8 @@ body.bg-tint {
 }
 
 /* Off-screen sections skip layout and paint until they get near the screen */
-#play,
-#contact {
+/* (not the footer: it paints a blue strip past its own box, which containment would clip) */
+#play {
   content-visibility: auto;
   contain-intrinsic-size: auto 1000px;
 }
@@ -1034,7 +1034,6 @@ body.bg-tint {
     margin-top: 0;
     border-radius: 0;
     padding-top: 72px;
-    will-change: transform;
     /* Paint blue below the footer too: iOS Safari's see-through toolbar shows the strip under it */
     box-shadow: 0 60vh 0 0 var(--brand);
   }
@@ -1045,4 +1044,32 @@ body.bg-tint {
   #process {
     display: none;
   }
+}
+
+/* Phones: footer rises from behind the page, driven by the scroll itself (no JS). While its top
+   edge travels from the bottom of the screen to the top, it slides from 45vh tucked under the
+   page to its resting place, so the heading is fully shown by the time it reaches the top. */
+@keyframes footerRise {
+  from {
+    transform: translate3d(0, -45vh, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    footer#contact.cobalt-footer {
+      animation: footerRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+/* Looping decorations stop while their section is off screen */
+.is-offscreen *,
+.is-offscreen *::before,
+.is-offscreen *::after {
+  animation-play-state: paused !important;
 }
