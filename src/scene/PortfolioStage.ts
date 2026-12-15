@@ -803,8 +803,8 @@ export class PortfolioStage {
     const headGeo = new THREE.BoxGeometry(this.isPortrait ? 5.2 : 7.8, 1.75, 0.28);
     const sideMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.45 });
     const headTex = createSectionArchTexture(
-      'STATION 06 · AVAILABLE FOR WORK',
-      "LET'S BUILD SOMETHING",
+      'STATION 06 · SAY HELLO',
+      'GET IN TOUCH',
       'Rajkot, Gujarat, India · IST +5:30 · Click any 3D block below',
       '#0a0a0a',
       '#ffe900',

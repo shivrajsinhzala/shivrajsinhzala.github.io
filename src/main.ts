@@ -316,7 +316,7 @@ if (portraitImg) {
 }
 
 // Clickable Hero Portrait Card
-const PORTRAIT_BADGES = ['Available for Projects!', 'Rising Star 2025 ★', '50+ Websites Built', 'Rajkot, India 🇮🇳'];
+const PORTRAIT_BADGES = ['Rising Star 2025 ★', '50+ Websites Built', 'Rajkot, India 🇮🇳'];
 let badgeIdx = 0;
 const portraitCornerBadge = document.getElementById('portrait-corner-badge');
 portraitCard?.addEventListener('click', () => {
@@ -1379,7 +1379,7 @@ if (modelContext && typeof modelContext.registerTool === 'function') {
     },
     {
       name: 'get_contact_details',
-      description: 'Get how to reach Shivrajsinh Zala: email, booking link for a free 15-minute call, and social profiles.',
+      description: 'Get how to reach Shivrajsinh Zala: email and social profiles.',
       inputSchema: { type: 'object', properties: {} },
       annotations: { readOnlyHint: true },
       execute: async () =>
@@ -1387,8 +1387,7 @@ if (modelContext && typeof modelContext.registerTool === 'function') {
           name: 'Shivrajsinh Zala',
           role: 'Frontend Developer, Just Digital Gurus, Rajkot, India',
           email: 'hello@shivrajsinh.in',
-          bookCall: 'https://calendar.app.google/rtr4faxh24UnHQBn9',
-          contactForm: 'https://shivrajsinh.in/contact',
+          resume: 'https://shivrajsinh.in/resume',
           github: 'https://github.com/shivrajsinhzala',
           linkedin: 'https://www.linkedin.com/in/shivrajsinh-zala/',
         }),
